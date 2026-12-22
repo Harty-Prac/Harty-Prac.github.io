@@ -325,7 +325,7 @@ const stage = (() => {
   const still = () => requestAnimationFrame(now => { if (state.paused) draw(now, true); });
   addEventListener("scroll", () => { if (state.paused) still(); }, { passive: true });
   addEventListener("resize", () => { if (state.paused) still(); });
-  document.addEventListener("visibilitychange", () => { last = performance.now(); });
+  document.addEventListener("visibilitychange", () => { last = frameTime = performance.now(); frames = 0; });
   state.setPaused = paused => { state.paused = paused; last = performance.now(); if (paused) still(); else play(); };
   state.ready = prepare().then(() => { bound = ""; if (state.paused) still(); });
   last = frameTime = performance.now();

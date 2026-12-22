@@ -53,11 +53,11 @@
   <div class="aboutText" data-arrive>
     <h2>From Oxford to Jeddah</h2>
     <p>I'm a pen tester and freelance developer. I studied IT in Oxford and spent about seven years in England before coming back to Saudi Arabia, where I'm now studying Computer Science at Effat University.</p>
-    <p>I also co-manage ExactiMenTech, a Saudi web and game hosting company. Most of what I make starts with something I wanted and couldn't find: a soundboard, a film recommender, a desktop that looks the way I think one should.</p>
+    <p>I also co-own ExactiMenTech, a commercially registered Saudi web and hosting company. Most of what I make starts with something I wanted and couldn't find: a soundboard, a film recommender, a desktop that looks the way I think one should.</p>
     <dl class="facts">
       <div><dt>Studying</dt><dd>BSc Computer Science, Effat University</dd></div>
       <div><dt>Before that</dt><dd>Studied IT in Oxford</dd></div>
-      <div><dt>Company</dt><dd>Co-manager, ExactiMenTech</dd></div>
+      <div><dt>Company</dt><dd>Co-owner, ExactiMenTech</dd></div>
       <div><dt>Focus</dt><dd>Web platforms, security, reverse engineering</dd></div>
       <div><dt>Based in</dt><dd>Jeddah, Saudi Arabia</dd></div>
     </dl>
@@ -84,14 +84,99 @@
 <section id="projects" class="worlds" data-nav="projects" aria-labelledby="worldsTitle">
   <div class="wrap wide"><h2 id="worldsTitle">Pick a world</h2></div>
   <div class="worldRow">
-    <a class="world" href="#vroom"><canvas data-scene="drive" aria-hidden="true"></canvas><b>Vroom</b><span>Car showroom web app</span></a>
-    <a class="world" href="#studentpass"><canvas data-scene="verify" aria-hidden="true"></canvas><b>StudentPass</b><span>Student discounts, verified</span></a>
+    <a class="world" href="#exactimentech"><canvas data-scene="build" aria-hidden="true"></canvas><b>Exacti</b><span>Websites and hosting</span></a>
     <a class="world" href="#illusionlli"><canvas data-scene="boot" aria-hidden="true"></canvas><b class="asIs">IllusionllI</b><span>My own operating system</span></a>
     <a class="world" href="#mods"><canvas data-scene="stealth" aria-hidden="true"></canvas><b>Mods</b><span>PAYDAY 3 stealth</span></a>
-    <a class="world" href="#exactimentech"><canvas data-scene="build" aria-hidden="true"></canvas><b>Exacti</b><span>Websites and hosting</span></a>
     <a class="world" href="#boardzz"><canvas data-scene="sound" aria-hidden="true"></canvas><b>Apps</b><span>Boardzz and friends</span></a>
+    <a class="world" href="#vroom"><canvas data-scene="drive" aria-hidden="true"></canvas><b>Vroom</b><span>Car showroom web app</span></a>
+    <a class="world" href="#studentpass"><canvas data-scene="verify" aria-hidden="true"></canvas><b>StudentPass</b><span>Student discounts, verified</span></a>
   </div>
 </section>
+
+<section class="project" id="exactimentech" data-nav="projects" aria-labelledby="exTitle">
+  <div class="visual" data-shape="exact" aria-hidden="true"></div>
+  <div class="panel">
+    <h2 id="exTitle" class="asIs">ExactiMenTech</h2>
+    <p class="lead">The company I co-own, commercially registered in Saudi Arabia. Customers build a website or online store by dragging blocks, and game server hosting comes next.</p>
+    <div class="builder">
+      <div class="blocks" role="group" aria-label="Add a block">
+        <button type="button" data-block="top">Header</button><button type="button" data-block="banner">Banner</button><button type="button" data-block="goods">Products</button><button type="button" data-block="words">Text</button>
+      </div>
+      <div class="builderPage" id="builderPage"><p id="builderHint">Tap a block to start your page. Tap it again on the page to remove it.</p></div>
+    </div>
+    <ul class="plain">
+      <li><b>One Laravel application, many shops.</b> Every customer site is served from it, across several parent domains.</li>
+      <li><b>Arabic first.</b> Made for the Saudi market, right to left from the start.</li>
+      <li><b>Our own hardware.</b> A dedicated Ryzen 7 machine on Proxmox is ready for game servers.</li>
+      <li><b>Privacy work is mine.</b> I handle the platform's compliance with Saudi data protection law.</li>
+    </ul>
+    <p class="actions"><a class="button" href="https://exactimentech.com">exactimentech.com</a></p>
+  </div>
+</section>
+
+<section class="project flip" id="illusionlli" data-nav="projects" aria-labelledby="osTitle">
+  <div class="visual" data-shape="bars" data-kind="bars" aria-hidden="true"></div>
+  <div class="panel">
+    <h2 id="osTitle" class="asIs">IllusionllI</h2>
+    <p class="lead">My own Linux-based operating system, with a desktop that feels closer to a game than an office. Apps live in worlds, and this site borrows the idea.</p>
+    <p class="actions"><button type="button" class="button" id="bootButton">Boot it</button></p>
+    <ul class="plain">
+      <li><b>The desktop and system service are written in Rust.</b> About 49,000 lines so far.</li>
+      <li><b>Updates that can undo themselves.</b> Each one starts in a spare slot. If it never reaches the desktop, the old version comes back.</li>
+      <li><b>Mouse first.</b> Designed so you never have to type a command.</li>
+      <li><b>No telemetry.</b></li>
+    </ul>
+    <p class="credit"><b>Status:</b> version 0.0.0.2, running in virtual machines. My own PC is next.</p>
+  </div>
+</section>
+
+<div class="deck">
+  <div class="wrap wide osShots">
+    <figure data-arrive><img src="images/osHome.webp" width="1568" height="601" alt="The IllusionllI desktop: a system log, a Study strip, and glowing columns for Gaming, Hacking, Projects and Work" loading="lazy"><figcaption>Home. Every world has its own live scene. Shown from the design build.</figcaption></figure>
+    <figure data-arrive><img src="images/osGaming.webp" width="1568" height="601" alt="The Gaming world: a sunset over a neon grid, with Library, Launcher, Mods and Servers" loading="lazy"><figcaption>Inside the Gaming world.</figcaption></figure>
+  </div>
+</div>
+
+<section class="project" id="mods" data-nav="projects" aria-labelledby="modsTitle">
+  <div class="visual" data-shape="eye" data-kind="eye" aria-hidden="true"></div>
+  <div class="panel">
+    <h2 id="modsTitle">PAYDAY 3 mods</h2>
+    <p class="lead">Three stealth mods, published on Nexus Mods as HartyPrac. They came out of reverse engineering how the game decides what guards can see and what you can do without a mask.</p>
+    <button type="button" class="ghostSwitch" id="ghostSwitch" role="switch" aria-checked="false"><i></i><b>Ghost Mod</b><span id="ghostNote">The eye is watching you. Switch it on.</span></button>
+    <ul class="modList">
+      <li><a href="https://www.nexusmods.com/payday3/mods/216"><b>Unmask Mod</b><strong>2.7k<small>downloads</small></strong><span>Take the mask back off and return to casing. Guards and civilians treat you as a visitor again.</span></a></li>
+      <li><a href="https://www.nexusmods.com/profile/HartyPrac/mods?gameId=5717"><b>Ghost Mod</b><strong>2.2k<small>downloads</small></strong><span>Walk past cops, guards and civilians without any of them noticing you.</span></a></li>
+      <li><a href="https://www.nexusmods.com/payday3/mods/239"><b>Parkour Unleashed</b><strong>1.8k<small>downloads</small></strong><span>Jump, run, vault, mantle and slide while unmasked.</span></a></li>
+    </ul>
+    <p class="credit">Nexus Mods figures, 22 December 2026. Written in Lua on UE4SS, with a custom C++ build of the loader where Lua couldn't reach.</p>
+  </div>
+</section>
+
+<section class="project flip" id="boardzz" data-nav="projects" aria-labelledby="boardzzTitle">
+  <div class="visual" data-shape="ring" data-kind="ring" aria-hidden="true"></div>
+  <div class="panel">
+    <h2 id="boardzzTitle">Boardzz</h2>
+    <p class="lead">My Windows soundboard. It remembers the last minute of audio, so you can clip what you just heard and turn it into a pad. This one is a small web version. Go on, play it.</p>
+    <div class="pads" id="pads" role="group" aria-label="Sound pads">
+      <button type="button" data-sound="kick"><i>🥁</i>Kick<kbd>1</kbd></button><button type="button" data-sound="snare"><i>🪘</i>Snare<kbd>2</kbd></button><button type="button" data-sound="hat"><i>🎩</i>Hat<kbd>3</kbd></button><button type="button" data-sound="clap"><i>👏</i>Clap<kbd>4</kbd></button><button type="button" data-sound="bass"><i>🔊</i>Bass<kbd>5</kbd></button>
+      <button type="button" data-sound="laser"><i>🔫</i>Laser<kbd>6</kbd></button><button type="button" data-sound="power"><i>⚡</i>Power up<kbd>7</kbd></button><button type="button" data-sound="alarm"><i>🚨</i>Alarm<kbd>8</kbd></button><button type="button" data-sound="drop"><i>💣</i>Drop<kbd>9</kbd></button><button type="button" data-sound="win"><i>👑</i>Win<kbd>0</kbd></button>
+    </div>
+    <p class="credit">The real one: C#, WPF and NAudio, open source under GPL-3.0, with no network code at all. <a href="https://github.com/Harty-Prac/Boardzz">View the code</a></p>
+  </div>
+</section>
+
+<div class="deck">
+  <section class="wrap wide" id="more" aria-labelledby="moreTitle">
+    <h2 id="moreTitle">More builds</h2>
+    <div class="apps five" data-arrive>
+      <article><h3>tasteEngine</h3><p>Rate films and it learns your taste, then picks what to watch next from more than 1,800 titles. It has no server, and your ratings stay in your browser.</p><p class="meta">JavaScript, GitHub Actions</p><p><a href="https://harty-prac.github.io/tasteEngine/">Try it live</a><a href="https://github.com/Harty-Prac/tasteEngine">View the code</a></p></article>
+      <article><h3>Season Pass for Real Life</h3><p>A year of daily quests. My PC keeps its games locked until the day's quest is done, and Claude sets the quests and checks the proof.</p><p class="meta">C# Windows service, Laravel, MCP. In development</p></article>
+      <article><h3>UPS Assistant</h3><p>A Windows desktop companion for my battery backup, with its own installer.</p><p class="meta">Python. Version 1.3</p></article>
+      <article><h3>PassForge</h3><p>Design Apple Wallet passes from templates and share them, all from a phone.</p><p class="meta">TypeScript, Fastify, SQLite. In development</p></article>
+      <article><h3>The Warriors, natively on PC</h3><p>A long-running study of recompiling a PlayStation 2 game into a native PC program, without emulation. Graphics are the part still to crack.</p><p class="meta">Ghidra, PS2Recomp. Research</p></article>
+    </div>
+  </section>
+</div>
 
 <section class="project" id="vroom" data-nav="projects" aria-labelledby="vroomTitle">
   <div class="visual grab" data-shape="car" data-kind="car" aria-hidden="true"></div>
@@ -202,92 +287,13 @@
   </div>
 </div>
 
-<section class="project" id="illusionlli" data-nav="projects" aria-labelledby="osTitle">
-  <div class="visual" data-shape="bars" data-kind="bars" aria-hidden="true"></div>
-  <div class="panel">
-    <h2 id="osTitle" class="asIs">IllusionllI</h2>
-    <p class="lead">My own Linux-based operating system, with a desktop that feels closer to a game than an office. Apps live in worlds, and this site borrows the idea.</p>
-    <p class="actions"><button type="button" class="button" id="bootButton">Boot it</button></p>
-    <ul class="plain">
-      <li><b>The desktop and system service are written in Rust.</b> About 49,000 lines so far.</li>
-      <li><b>Updates that can undo themselves.</b> Each one starts in a spare slot. If it never reaches the desktop, the old version comes back.</li>
-      <li><b>Mouse first.</b> Designed so you never have to type a command.</li>
-      <li><b>No telemetry.</b></li>
-    </ul>
-    <p class="credit"><b>Status:</b> version 0.0.0.2, running in virtual machines. My own PC is next.</p>
-  </div>
-</section>
-
 <div class="deck">
-  <div class="wrap wide osShots">
-    <figure data-arrive><img src="images/osHome.webp" width="1568" height="601" alt="The IllusionllI desktop: a system log, a Study strip, and glowing columns for Gaming, Hacking, Projects and Work" loading="lazy"><figcaption>Home. Every world has its own live scene. Shown from the design build.</figcaption></figure>
-    <figure data-arrive><img src="images/osGaming.webp" width="1568" height="601" alt="The Gaming world: a sunset over a neon grid, with Library, Launcher, Mods and Servers" loading="lazy"><figcaption>Inside the Gaming world.</figcaption></figure>
-  </div>
-</div>
-
-<section class="project flip" id="mods" data-nav="projects" aria-labelledby="modsTitle">
-  <div class="visual" data-shape="eye" data-kind="eye" aria-hidden="true"></div>
-  <div class="panel">
-    <h2 id="modsTitle">PAYDAY 3 mods</h2>
-    <p class="lead">Three stealth mods, published on Nexus Mods as HartyPrac. They came out of reverse engineering how the game decides what guards can see and what you can do without a mask.</p>
-    <button type="button" class="ghostSwitch" id="ghostSwitch" role="switch" aria-checked="false"><i></i><b>Ghost Mod</b><span id="ghostNote">The eye is watching you. Switch it on.</span></button>
-    <ul class="modList">
-      <li><a href="https://www.nexusmods.com/payday3/mods/216"><b>Unmask Mod</b><strong>2.7k<small>downloads</small></strong><span>Take the mask back off and return to casing. Guards and civilians treat you as a visitor again.</span></a></li>
-      <li><a href="https://www.nexusmods.com/profile/HartyPrac/mods?gameId=5717"><b>Ghost Mod</b><strong>2.2k<small>downloads</small></strong><span>Walk past cops, guards and civilians without any of them noticing you.</span></a></li>
-      <li><a href="https://www.nexusmods.com/payday3/mods/239"><b>Parkour Unleashed</b><strong>1.8k<small>downloads</small></strong><span>Jump, run, vault, mantle and slide while unmasked.</span></a></li>
-    </ul>
-    <p class="credit">Nexus Mods figures, 22 December 2026. Written in Lua on UE4SS, with a custom C++ build of the loader where Lua couldn't reach.</p>
-  </div>
-</section>
-
-<section class="project" id="exactimentech" data-nav="projects" aria-labelledby="exTitle">
-  <div class="visual" data-shape="exact" aria-hidden="true"></div>
-  <div class="panel">
-    <h2 id="exTitle" class="asIs">ExactiMenTech</h2>
-    <p class="lead">The Saudi company I co-manage. Customers build a website or online store by dragging blocks, and game server hosting comes next.</p>
-    <div class="builder">
-      <div class="blocks" role="group" aria-label="Add a block">
-        <button type="button" data-block="top">Header</button><button type="button" data-block="banner">Banner</button><button type="button" data-block="goods">Products</button><button type="button" data-block="words">Text</button>
-      </div>
-      <div class="builderPage" id="builderPage"><p id="builderHint">Tap a block to start your page. Tap it again on the page to remove it.</p></div>
-    </div>
-    <ul class="plain">
-      <li><b>One Laravel application, many shops.</b> Every customer site is served from it, across several parent domains.</li>
-      <li><b>Arabic first.</b> Made for the Saudi market, right to left from the start.</li>
-      <li><b>Our own hardware.</b> A dedicated Ryzen 7 machine on Proxmox is ready for game servers.</li>
-      <li><b>Privacy work is mine.</b> I handle the platform's compliance with Saudi data protection law.</li>
-    </ul>
-    <p class="credit"><b>Status:</b> pre-release. <a href="https://exactimentech.com">exactimentech.com</a></p>
-  </div>
-</section>
-
-<section class="project flip" id="boardzz" data-nav="projects" aria-labelledby="boardzzTitle">
-  <div class="visual" data-shape="ring" data-kind="ring" aria-hidden="true"></div>
-  <div class="panel">
-    <h2 id="boardzzTitle">Boardzz</h2>
-    <p class="lead">My Windows soundboard. It remembers the last minute of audio, so you can clip what you just heard and turn it into a pad. This one is a small web version. Go on, play it.</p>
-    <div class="pads" id="pads" role="group" aria-label="Sound pads">
-      <button type="button" data-sound="kick"><i>🥁</i>Kick<kbd>1</kbd></button><button type="button" data-sound="snare"><i>🪘</i>Snare<kbd>2</kbd></button><button type="button" data-sound="hat"><i>🎩</i>Hat<kbd>3</kbd></button><button type="button" data-sound="clap"><i>👏</i>Clap<kbd>4</kbd></button><button type="button" data-sound="bass"><i>🔊</i>Bass<kbd>5</kbd></button>
-      <button type="button" data-sound="laser"><i>🔫</i>Laser<kbd>6</kbd></button><button type="button" data-sound="power"><i>⚡</i>Power up<kbd>7</kbd></button><button type="button" data-sound="alarm"><i>🚨</i>Alarm<kbd>8</kbd></button><button type="button" data-sound="drop"><i>💣</i>Drop<kbd>9</kbd></button><button type="button" data-sound="win"><i>👑</i>Win<kbd>0</kbd></button>
-    </div>
-    <p class="credit">The real one: C#, WPF and NAudio, open source under GPL-3.0, with no network code at all. <a href="https://github.com/Harty-Prac/Boardzz">View the code</a></p>
-  </div>
-</section>
-
-<div class="deck">
-  <section class="wrap wide" id="more" aria-labelledby="moreTitle">
-    <h2 id="moreTitle">More builds</h2>
+  <section class="wrap wide" id="university" aria-labelledby="uniTitle">
+    <h2 id="uniTitle">More university work</h2>
     <div class="apps" data-arrive>
-      <article><h3>tasteEngine</h3><p>Rate films and it learns your taste, then picks what to watch next from more than 1,800 titles. It has no server, and your ratings stay in your browser.</p><p class="meta">JavaScript, GitHub Actions</p><p><a href="https://harty-prac.github.io/tasteEngine/">Try it live</a><a href="https://github.com/Harty-Prac/tasteEngine">View the code</a></p></article>
-      <article><h3>Season Pass for Real Life</h3><p>A year of daily quests. My PC keeps its games locked until the day's quest is done, and Claude sets the quests and checks the proof.</p><p class="meta">C# Windows service, Laravel, MCP. In development</p></article>
-      <article><h3>UPS Assistant</h3><p>A Windows desktop companion for my battery backup, with its own installer.</p><p class="meta">Python. Version 1.3</p></article>
-      <article><h3>PassForge</h3><p>Design Apple Wallet passes from templates and share them, all from a phone.</p><p class="meta">TypeScript, Fastify, SQLite. In development</p></article>
-      <article><h3>The Warriors, natively on PC</h3><p>A long-running study of recompiling a PlayStation 2 game into a native PC program, without emulation. Graphics are the part still to crack.</p><p class="meta">Ghidra, PS2Recomp. Research</p></article>
-      <article><h3>Campus network</h3><p>A full campus in Cisco Packet Tracer, with separate VLANs, a DMZ, a honeypot and split-horizon DNS.</p><p class="meta">Networking coursework</p></article>
-    </div>
-    <div id="university" class="apps two" data-arrive>
       <article><h3>AquaWise</h3><p>An irrigation agent that copes with noisy sensors. Across 270 simulated wheat seasons it used 74.6% less water than a fixed timer. It kept soil in the ideal band on 76% of days, short of our 90% goal.</p><p class="meta">CS3081 group project with Faris Almahdi, the project lead, and Farah Shetaiwi. My part: code follow-up and implementation review</p><p><a href="https://github.com/FarisAiDev/AquaWise">View the code</a></p></article>
       <article><h3>Replace and Keep Sorted</h3><p>A paper on turning a too-slow Codeforces answer into an accepted one with prefix sums, from time limit exceeded to 250 ms.</p><p class="meta">With Faris Almahdi and Farah Shetaiwi</p></article>
+      <article><h3>Campus network</h3><p>A full campus in Cisco Packet Tracer, with separate VLANs, a DMZ, a honeypot and split-horizon DNS.</p><p class="meta">Networking coursework</p></article>
     </div>
   </section>
 

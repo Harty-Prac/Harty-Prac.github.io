@@ -61,7 +61,7 @@ h1{width:min(100%,calc(46svh*3.1));filter:drop-shadow(0 0 26px rgb(142 45 226/.8
 .portrait{--tiltX:0deg;--tiltY:-7deg;perspective:1300px;position:relative;width:min(72svh,40vw);aspect-ratio:1;margin-right:clamp(0rem,2.5vw,4rem)}
 .frame{position:relative;height:100%;border-radius:50%;overflow:hidden;transform:rotateX(var(--tiltX)) rotateY(var(--tiltY));transition:transform .35s ease-out;box-shadow:0 0 0 2px var(--glow),0 0 60px rgb(142 45 226/.8),0 0 170px rgb(106 13 173/.85)}
 .frame img{width:100%;height:100%}
-.reticle{position:absolute;inset:-9.5%;width:119%;max-width:none;height:119%;fill:none;pointer-events:none;transform:rotateX(var(--tiltX)) rotateY(var(--tiltY));transition:transform .35s ease-out}
+.reticle{position:absolute;inset:-9.5%;width:119%;max-width:none;height:119%;overflow:visible;fill:none;pointer-events:none;transform:rotateX(var(--tiltX)) rotateY(var(--tiltY));transition:transform .35s ease-out}
 .reticle circle{transform-origin:50% 50%}
 .ticks{stroke:var(--glow);stroke-width:7;stroke-dasharray:.45 4.55;opacity:.75;animation:turn 90s linear infinite}
 .arcs{stroke:#fff;stroke-width:2.5;stroke-dasharray:62 58;filter:drop-shadow(0 0 5px var(--brandLight));animation:turn 26s linear infinite reverse}
@@ -199,7 +199,7 @@ thead th{color:var(--soft);font-weight:400;font-size:.9375rem}tbody th{font:700 
 
 /* More */
 .apps{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;margin-top:2.5rem;background:var(--line);border:1px solid var(--line)}
-.apps.two{grid-template-columns:repeat(2,1fr);border-top:0;margin-top:0}
+.apps.five{grid-template-columns:repeat(6,1fr)}.apps.five article{grid-column:span 2}.apps.five article:nth-child(n+4){grid-column:span 3}
 .apps article{background:#0c0617;padding:1.75rem;transition:background .3s}
 .apps article:hover{background:linear-gradient(150deg,#2b0a4b,#0c0617 75%)}
 .apps p{margin-top:.6rem;color:#ddd2eb}.apps .meta{color:var(--soft)}.apps a{margin-right:1.25rem;font-weight:600;display:inline-block;padding:.35rem 0}
@@ -266,7 +266,7 @@ thead th{color:var(--soft);font-weight:400;font-size:.9375rem}tbody th{font:700 
   .showroom{height:auto;min-height:0;display:grid}.showroomView{position:relative;grid-area:1/1;aspect-ratio:1/1;height:auto;object-position:56% 50%}.showroomView.lit{object-fit:contain}
   .showroom::before{inset:0 0 auto;aspect-ratio:1/1}.showroom::after{inset:0 0 auto;aspect-ratio:1/1;background:linear-gradient(rgb(6 3 9/.6),transparent 25%,transparent 60%,#060309)}
   .showroomHud{position:relative;grid-area:2/1;grid-template-columns:1fr;gap:1.25rem;margin-top:-2.5rem}.stats{display:grid;grid-template-columns:1fr 1fr}
-  .apps,.apps.two{grid-template-columns:1fr}.certGrid{grid-template-columns:1fr 1fr}
+  .apps,.apps.five{grid-template-columns:1fr}.apps.five article:nth-child(n){grid-column:auto}.certGrid{grid-template-columns:1fr 1fr}
   .shot{overflow-x:auto}.shot img{width:auto;max-width:none;height:380px}
   .terminal{padding:1rem;font-size:.8438rem}.terminalScreen p{padding-left:2ch;text-indent:-2ch}#skillList div{grid-template-columns:1fr;gap:0}
   .builder{grid-template-columns:1fr}.blocks{grid-template-columns:1fr 1fr}

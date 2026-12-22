@@ -2,7 +2,7 @@
 
 **Live site:** https://harty-prac.github.io
 
-Everything on the page is made from the same 24,000 shards of light. As you scroll, they rebuild themselves into each project: a car, a student pass, an operating system logo, an eye, a company, a sound wave.
+Everything on the page is made from the same 24,000 shards of light. As you scroll, they rebuild themselves into each project: my company, an operating system, an eye, a sound wave, a car, a student pass.
 
 Plain HTML, CSS and JavaScript. No framework, no build step, no CDN. The 3D engine is written from scratch in WebGL2.
 

@@ -170,12 +170,25 @@ new IntersectionObserver(entries => { padsVisible = entries[0].isIntersecting; }
 
 /* Things to find, shared by search and the terminal */
 const places = [
-  ["Vroom", "Car showroom web app", "#vroom", "cars hypercar php university"], ["StudentPass", "Student discounts with a rotating QR pass", "#studentpass", "student pass laravel vue"], ["IllusionllI", "My own operating system", "#illusionlli", "os linux rust illusion"],
-  ["PAYDAY 3 mods", "Unmask Mod, Ghost Mod, Parkour Unleashed", "#mods", "nexus game modding payday3"], ["ExactiMenTech", "The company I co-manage", "#exactimentech", "exact hosting laravel website builder"], ["Boardzz", "Playable soundboard", "#boardzz", "sound audio app"],
-  ["tasteEngine", "Film recommender, live", "https://harty-prac.github.io/tasteEngine/", "movie film taste app"], ["Season Pass for Real Life", "Games stay locked until the quest is done", "#more"], ["UPS Assistant", "Battery backup companion", "#more"],
-  ["PassForge", "Apple Wallet pass builder", "#more"], ["The Warriors on PC", "Recompiling a PS2 game", "#more"], ["AquaWise", "Irrigation agent, university", "#university"],
-  ["About me", "From Oxford to Jeddah", "#about"], ["Skills", "Terminal", "#skills"], ["Certificates", "Ten, all verifiable", "#certificates"], ["Contact", "GitHub, Nexus, LinkedIn", "#contact"],
-  ["GitHub", "github.com/Harty-Prac", "https://github.com/Harty-Prac"], ["Nexus Mods", "HartyPrac", "https://www.nexusmods.com/profile/HartyPrac"], ["LinkedIn", "Abdullah Alqurshi", "https://www.linkedin.com/in/abdullah-alqurshi-393547357/"]
+  ["ExactiMenTech", "The company I co-own", "#exactimentech", "exact hosting laravel website builder"],
+  ["IllusionllI", "My own operating system", "#illusionlli", "os linux rust illusion"],
+  ["PAYDAY 3 mods", "Unmask Mod, Ghost Mod, Parkour Unleashed", "#mods", "nexus game modding payday3"],
+  ["Boardzz", "Playable soundboard", "#boardzz", "sound audio app"],
+  ["tasteEngine", "Film recommender, live", "https://harty-prac.github.io/tasteEngine/", "movie film taste app"],
+  ["Season Pass for Real Life", "Games stay locked until the quest is done", "#more"],
+  ["UPS Assistant", "Battery backup companion", "#more"],
+  ["PassForge", "Apple Wallet pass builder", "#more"],
+  ["The Warriors on PC", "Recompiling a PS2 game", "#more"],
+  ["Vroom", "Car showroom web app", "#vroom", "cars hypercar php university"],
+  ["StudentPass", "Student discounts with a rotating QR pass", "#studentpass", "student pass laravel vue"],
+  ["AquaWise", "Irrigation agent, university", "#university"],
+  ["About me", "From Oxford to Jeddah", "#about"],
+  ["Skills", "Terminal", "#skills"],
+  ["Certificates", "Ten, all verifiable", "#certificates"],
+  ["Contact", "GitHub, Nexus, LinkedIn", "#contact"],
+  ["GitHub", "github.com/Harty-Prac", "https://github.com/Harty-Prac"],
+  ["Nexus Mods", "HartyPrac", "https://www.nexusmods.com/profile/HartyPrac"],
+  ["LinkedIn", "Abdullah Alqurshi", "https://www.linkedin.com/in/abdullah-alqurshi-393547357/"]
 ];
 const travel = target => { if (target.startsWith("#")) document.querySelector(target).scrollIntoView({ behavior: stage.paused ? "auto" : "smooth" }); else window.open(target, "_blank", "noopener"); };
 
@@ -220,7 +233,7 @@ const narrow = matchMedia("(max-width: 860px)");
 const pad = (text, size) => narrow.matches ? text + ": " : text + " ".repeat(Math.max(1, size - text.length));
 const commands = {
   help: () => ["whoami      who I am", "skills      what I work with", "projects    everything I have built", "open <name> jump to a project, e.g. open vroom", "certs       my certificates", "contact     where to find me", "ghost       switch Ghost Mod on or off", "boot        start IllusionllI", "clear       empty the screen"],
-  whoami: () => ["Abdullah Alqurshi, online as Harty Prac", "Pen tester, freelance developer, co-manager of ExactiMenTech", "Computer Science student at Effat University, Jeddah"],
+  whoami: () => ["Abdullah Alqurshi, online as Harty Prac", "Pen tester, freelance developer, co-owner of ExactiMenTech", "Computer Science student at Effat University, Jeddah"],
   skills: () => skillRows.map(([name, list]) => pad(name, 19) + list),
   projects: () => places.slice(0, 12).map(([name, about]) => pad(name, 27) + about),
   certs: () => all(".certGrid b").map(item => "✓ " + item.textContent),
