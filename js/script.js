@@ -16,6 +16,7 @@ const showMotion = () => {
 motionButton.addEventListener("click", () => { stage.setPaused(!stage.paused); showMotion(); dispatchEvent(new Event("motionchange")); });
 showMotion();
 stage.onFps = fps => { byId("fps").textContent = fps; };
+stage.onCount = count => { byId("shardCount").textContent = count.toLocaleString("en-GB"); };
 if (stage.count) byId("shardCount").textContent = stage.count.toLocaleString("en-GB");
 
 const sectionLinks = all(".barLinks a");
@@ -174,11 +175,11 @@ const places = [
   ["IllusionllI", "My own operating system", "#illusionlli", "os linux rust illusion"],
   ["PAYDAY 3 mods", "Unmask Mod, Ghost Mod, Parkour Unleashed", "#mods", "nexus game modding payday3"],
   ["Boardzz", "Playable soundboard", "#boardzz", "sound audio app"],
-  ["tasteEngine", "Film recommender, live", "https://harty-prac.github.io/tasteEngine/", "movie film taste app"],
-  ["Season Pass for Real Life", "Games stay locked until the quest is done", "#more"],
-  ["UPS Assistant", "Battery backup companion", "#more"],
-  ["PassForge", "Apple Wallet pass builder", "#more"],
-  ["The Warriors on PC", "Recompiling a PS2 game", "#more"],
+  ["tasteEngine", "Film recommender, live", "#tasteEngine", "movie film taste app"],
+  ["Season Pass for Real Life", "Games stay locked until the quest is done", "#seasonPass", "quests challenge app"],
+  ["UPS Assistant", "Battery backup companion", "#upsAssistant", "power usb python mustek protocol"],
+  ["PassForge", "Apple Wallet pass builder", "#passForge", "pkpass iphone"],
+  ["The Warriors on PC", "Recompiling a PS2 game", "#warriors", "ps2 ghidra reverse engineering"],
   ["Vroom", "Car showroom web app", "#vroom", "cars hypercar php university"],
   ["StudentPass", "Student discounts with a rotating QR pass", "#studentpass", "student pass laravel vue"],
   ["AquaWise", "Irrigation agent, university", "#university"],

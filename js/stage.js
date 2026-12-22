@@ -8,12 +8,13 @@ const stage = (() => {
   const smallScreen = matchMedia("(max-width: 860px)").matches;
   const gl = canvas.getContext("webgl2", { alpha: true, antialias: false, powerPreference: "high-performance" });
   const state = { paused: reduceMotion, pulse: 0, burn: 0, ghost: false, shock: () => {}, fps: 0, count: 0, onFps: null, setPaused: () => {} };
+  const QR = "1fdeef7f,105f9941,1747135d,175a695d,17455e5d,104ab741,1fd5557f,1d3d00,16eaac4b,108fe771,19649066,180f11e1,1bf16cac,6185247,76fbe97,2305712,ed1779a,f3e58ae,1068f5b4,101cf24,f41dffc,1c3d1f,1fd1675a,1052e519,174415f5,175803ba,17530ea5,104ead9a,1fdb4f72".split(",").map(row => parseInt(row, 16));
+  state.qr = QR;
   if (!gl) { document.documentElement.classList.add("noGl"); return state; }
 
   const COUNT = smallScreen ? 13000 : 24000;
   const STRIDE = 12;                     // int16 x, y, z, brightness, then int8 normal x, y, z, spare
   const KIND = { plain: 0, arena: 1, car: 2, bars: 3, ring: 4, eye: 5, phone: 6 };
-  const QR = "1fdeef7f,105f9941,1747135d,175a695d,17455e5d,104ab741,1fd5557f,1d3d00,16eaac4b,108fe771,19649066,180f11e1,1bf16cac,6185247,76fbe97,2305712,ed1779a,f3e58ae,1068f5b4,101cf24,f41dffc,1c3d1f,1fd1675a,1052e519,174415f5,175803ba,17530ea5,104ead9a,1fdb4f72".split(",").map(row => parseInt(row, 16));
   state.count = COUNT;
 
   const vertexSource = `#version 300 es
@@ -282,6 +283,13 @@ const stage = (() => {
   state.shock = (x, y) => { hit.x = x; hit.y = y; hit.at = clock; };
   document.querySelectorAll(".visual, .hero, .contact").forEach(area => area.addEventListener("pointerdown", event => { if (!event.target.closest("a, button")) state.shock(event.clientX, event.clientY); }));
 
+  // Slow device? Draw fewer shards. Readings under 10 mean the tab or screen is asleep, so they don't count.
+  let drawn = COUNT, slow = 0;
+  const easeOff = () => {
+    slow = state.fps >= 10 && state.fps < 40 ? slow + 1 : 0;
+    if (slow >= 4 && drawn > 7000) { drawn = Math.round(drawn * .7); slow = 0; state.count = drawn; state.onCount?.(drawn); }
+  };
+
   let clock = 0, last = 0, entrance = 0, frames = 0, frameTime = 0, bound = "";
   const draw = (now, force) => {
     const step = Math.min((now - last) / 1000, .05); last = now;
@@ -314,9 +322,9 @@ const stage = (() => {
     gl.uniform1f(uniform.sweep, state.paused ? 2 : Math.min(fill / 2.6, 1 + Math.max(0, fill - 2.6) * .2));
     gl.uniform1f(uniform.blink, state.paused ? 0 : Math.max(0, 1 - Math.abs((clock % 4.6) - 4.3) / .16));
     gl.uniform1f(uniform.burstSize, index ? .9 : .35);
-    gl.drawArrays(gl.POINTS, 0, COUNT);
+    gl.drawArrays(gl.POINTS, 0, drawn);
     if (!force) {
-      frames++; if (now - frameTime > 500) { state.fps = Math.round(frames * 1000 / (now - frameTime)); frames = 0; frameTime = now; state.onFps?.(state.fps); }
+      frames++; if (now - frameTime > 500) { state.fps = Math.round(frames * 1000 / (now - frameTime)); frames = 0; frameTime = now; state.onFps?.(state.fps); easeOff(); }
     }
   };
   let running = 0;                       // one loop at a time, however fast someone taps pause

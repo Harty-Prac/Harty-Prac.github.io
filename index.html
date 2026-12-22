@@ -97,7 +97,7 @@
   <div class="visual" data-shape="exact" aria-hidden="true"></div>
   <div class="panel">
     <h2 id="exTitle" class="asIs">ExactiMenTech</h2>
-    <p class="lead">The company I co-own, commercially registered in Saudi Arabia. Customers build a website or online store by dragging blocks, and game server hosting comes next.</p>
+    <p class="lead">The company I co-own, commercially registered in Saudi Arabia. Customers build a website or online store by dragging blocks, and game server hosting comes next. It's released and running, and I've spent more than five months improving it since.</p>
     <div class="builder">
       <div class="blocks" role="group" aria-label="Add a block">
         <button type="button" data-block="top">Header</button><button type="button" data-block="banner">Banner</button><button type="button" data-block="goods">Products</button><button type="button" data-block="words">Text</button>
@@ -113,6 +113,22 @@
     <p class="actions"><a class="button" href="https://exactimentech.com">exactimentech.com</a></p>
   </div>
 </section>
+
+<div class="deck">
+  <div class="wrap wide" data-arrive>
+    <dl class="figures">
+      <div><dd>470</dd><dt>commits since January 2026</dt></div><div><dd>31</dd><dt>building blocks</dt></div><div><dd>13</dd><dt>ready-made templates</dt></div><div><dd>334</dd><dt>automated tests</dt></div>
+    </dl>
+    <div class="apps">
+      <article><h3>Studio</h3><p>The live editor. Drag blocks, type straight onto the page, undo anything, and edit from a phone.</p></article>
+      <article><h3>Shops</h3><p>Products, coupons, digital codes, wishlists and reviews, with card payments or cash on delivery.</p></article>
+      <article><h3>Restaurants</h3><p>Menus, QR codes on the tables, and orders that arrive live.</p></article>
+      <article><h3>Bookings</h3><p>Clinics, gyms and academies take appointments from their own site.</p></article>
+      <article><h3>Honest by rule</h3><p>A "was" price only shows if the product was really on sale at that price. Shops can't write their own customer reviews.</p></article>
+      <article><h3>Accounts</h3><p>Passkeys, two-factor sign-in, new device alerts, and one tap to sign out everywhere else.</p></article>
+    </div>
+  </div>
+</div>
 
 <section class="project flip" id="illusionlli" data-nav="projects" aria-labelledby="osTitle">
   <div class="visual" data-shape="bars" data-kind="bars" aria-hidden="true"></div>
@@ -168,13 +184,94 @@
 <div class="deck">
   <section class="wrap wide" id="more" aria-labelledby="moreTitle">
     <h2 id="moreTitle">More builds</h2>
-    <div class="apps five" data-arrive>
-      <article><h3>tasteEngine</h3><p>Rate films and it learns your taste, then picks what to watch next from more than 1,800 titles. It has no server, and your ratings stay in your browser.</p><p class="meta">JavaScript, GitHub Actions</p><p><a href="https://harty-prac.github.io/tasteEngine/">Try it live</a><a href="https://github.com/Harty-Prac/tasteEngine">View the code</a></p></article>
-      <article><h3>Season Pass for Real Life</h3><p>A year of daily quests. My PC keeps its games locked until the day's quest is done, and Claude sets the quests and checks the proof.</p><p class="meta">C# Windows service, Laravel, MCP. In development</p></article>
-      <article><h3>UPS Assistant</h3><p>A Windows desktop companion for my battery backup, with its own installer.</p><p class="meta">Python. Version 1.3</p></article>
-      <article><h3>PassForge</h3><p>Design Apple Wallet passes from templates and share them, all from a phone.</p><p class="meta">TypeScript, Fastify, SQLite. In development</p></article>
-      <article><h3>The Warriors, natively on PC</h3><p>A long-running study of recompiling a PlayStation 2 game into a native PC program, without emulation. Graphics are the part still to crack.</p><p class="meta">Ghidra, PS2Recomp. Research</p></article>
-    </div>
+    <p class="lead">Each one comes with a small taste of what it does.</p>
+
+    <article class="taste" id="tasteEngine" data-arrive>
+      <div>
+        <h3>tasteEngine</h3>
+        <p>Rate films and it works out what you like: genres, themes, directors and actors. Each one gets a score that stays close to your average until you've rated enough, so a single lucky film can't fool it. Then it picks what to watch next and tells you why.</p>
+        <ul class="plain"><li>Over 1,800 films, refreshed every night by GitHub Actions</li><li>No server and no account. Your ratings stay in your browser</li></ul>
+        <p class="actions"><a class="button" href="https://harty-prac.github.io/tasteEngine/">Try the full app</a><a class="button ghost" href="https://github.com/Harty-Prac/tasteEngine">View the code</a></p>
+      </div>
+      <div class="demo">
+        <ul id="tasteFilms" class="films"></ul>
+        <div class="pick"><div id="tastePick" aria-live="polite"></div><button type="button" id="tasteAgain" hidden>Another</button></div>
+        <p class="small">Same scoring as the app, but on genres only. Film data from TMDB, which doesn't endorse this.</p>
+      </div>
+    </article>
+
+    <article class="taste" id="upsAssistant" data-arrive>
+      <div>
+        <h3>UPS Assistant</h3>
+        <p>A Windows app that talks to my battery backup over USB and looks after the PC when the power goes. I didn't know which protocol the UPS spoke, so I tried one after another until it answered. It was Mustek: send <code>QS</code>, and the reply comes back chopped into six pieces to stitch together and decode.</p>
+        <ul class="plain"><li>Shuts down, suspends or hibernates after a delay you choose</li><li>Works out the charge from the real battery voltage</li><li>Notices when the UPS is correcting the mains voltage, not only power cuts</li><li>Warns you if the USB link drops, then reconnects by itself</li></ul>
+        <p class="meta">Python, PySide6, USB HID. From first sniffer script to version 1.3 and an installer in about two weeks</p>
+      </div>
+      <div class="demo ups" id="upsDemo">
+        <div class="upsTop"><strong id="upsState" aria-live="polite">All normal</strong><span class="cell"><i id="upsFill"></i><b id="upsCharge">98%</b></span></div>
+        <p class="wire"><span>You send <code>QS</code>. The UPS answers in six pieces:</span></p>
+        <ol id="upsRaw" class="pieces" aria-hidden="true"></ol>
+        <dl id="upsRead" class="readings"></dl>
+        <ul id="upsBits" class="bits"></ul>
+        <div class="choices" role="group" aria-label="Mains power"><button type="button" data-mains="mains" aria-pressed="true">Mains on</button><button type="button" data-mains="brownout" aria-pressed="false">Low voltage</button><button type="button" data-mains="cut" aria-pressed="false">Pull the plug</button></div>
+        <ol id="upsLog" class="feed"></ol>
+        <p class="small">Simulated readings in the real format. The app waits 10 minutes by default; here it waits 8 seconds.</p>
+      </div>
+    </article>
+
+    <article class="taste" id="seasonPass" data-arrive>
+      <div>
+        <h3>Season Pass for Real Life</h3>
+        <p>A battle pass for a whole year of actual life. My PC keeps its games shut until the day's quests are done.</p>
+        <ul class="plain"><li>A Windows service closes a locked game within about two seconds</li><li>Quests need photo proof, and Claude checks it through a connector I built</li><li>Study raids are 30 minute sprints that pause when I wander off</li><li>Desperate? Walk 2 km and the games open for two hours</li></ul>
+        <p class="meta">C# Windows service, Laravel, MCP. In development</p>
+      </div>
+      <div class="demo season" id="seasonDemo">
+        <div class="seasonTop"><strong id="seasonState">LOCKED</strong><span id="seasonLeft" aria-live="polite"></span></div>
+        <div class="quests"><button type="button" data-quest data-xp="30" aria-pressed="false"><b>Walk 7,000 steps</b><span>30 XP</span></button><button type="button" data-quest data-xp="50" aria-pressed="false"><b>Today's quest, with a photo</b><span>50 XP</span></button><button type="button" data-quest data-xp="30" aria-pressed="false"><b>One 30 minute study raid</b><span>30 XP</span></button></div>
+        <button type="button" class="button" id="seasonPlay">Open Steam</button>
+        <ol id="seasonFeed" class="feed" aria-live="polite"></ol>
+      </div>
+    </article>
+
+    <article class="taste" id="passForge" data-arrive>
+      <div>
+        <h3>PassForge</h3>
+        <p>Design Apple Wallet passes from templates and share them, all from a phone. A template is a pass with blanks, like <code>{{guest}}</code>, filled in when you send it.</p>
+        <ul class="plain"><li>Seal a pass, then change one letter. That's exactly why Wallet passes are hard to fake</li><li>The signing part can be swapped without touching the rest</li></ul>
+        <p class="meta">TypeScript, Fastify, SQLite. In development</p>
+      </div>
+      <div class="demo forge">
+        <div class="walletPass" id="passCard" data-colour="purple">
+          <div class="passHead"><b>PassForge</b><span><small>DATE</small>22 DEC</span></div>
+          <p><small>EVENT</small><strong id="passEvent"></strong></p>
+          <div class="passRow"><p><small>GUEST</small><span id="passGuest"></span></p><p><small>SEAT</small><span id="passSeat"></span></p></div>
+          <canvas id="passCode" aria-hidden="true"></canvas>
+        </div>
+        <div class="passForm">
+          <label>Event<input data-field="passEvent" data-name="event" maxlength="22" value="Demo Night" autocomplete="off"></label>
+          <label>Guest<input data-field="passGuest" data-name="guest" maxlength="20" value="" placeholder="Your name" autocomplete="off"></label>
+          <label>Seat<input data-field="passSeat" data-name="seat" maxlength="5" value="B-3" autocomplete="off"></label>
+          <div class="swatches" role="group" aria-label="Pass colour"><button type="button" data-passcolour="purple" aria-pressed="true" aria-label="Purple"></button><button type="button" data-passcolour="black" aria-pressed="false" aria-label="Black"></button><button type="button" data-passcolour="magenta" aria-pressed="false" aria-label="Magenta"></button></div>
+          <button type="button" class="button" id="passSeal">Seal it</button>
+          <p id="passVerdict" class="small" aria-live="polite"></p>
+        </div>
+      </div>
+    </article>
+
+    <article class="taste" id="warriors" data-arrive>
+      <div>
+        <h3>The Warriors, natively on PC</h3>
+        <p>A long-running study of turning a PlayStation 2 game into a real PC program. This is recompilation, not emulation: every machine instruction becomes C++, which is then built for Windows.</p>
+        <ul class="plain"><li>The PS2's vector units and I/O chip need hand-written replacements</li><li>The graphics chip is the part still to crack</li></ul>
+        <p class="meta">Ghidra, PS2Recomp, C++. Research</p>
+      </div>
+      <div class="demo recomp">
+        <div class="code"><div><b>PS2 machine code</b><ol id="mips"></ol></div><div><b>C++</b><ol id="cpp" aria-live="polite"></ol></div></div>
+        <button type="button" class="button" id="recompile">Recompile</button>
+        <p class="small">A made-up function, not code from the game.</p>
+      </div>
+    </article>
   </section>
 </div>
 
@@ -352,5 +449,6 @@
 <script src="js/stage.js"></script>
 <script src="js/worlds.js"></script>
 <script src="js/script.js"></script>
+<script src="js/tastes.js"></script>
 </body>
 </html>
