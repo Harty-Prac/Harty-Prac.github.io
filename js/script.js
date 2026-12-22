@@ -171,7 +171,7 @@ new IntersectionObserver(entries => { padsVisible = entries[0].isIntersecting; }
 
 /* Things to find, shared by search and the terminal */
 const places = [
-  ["ExactiMenTech", "The company I co-own", "#exactimentech", "exact hosting laravel website builder"],
+  ["ExactiMenTech", "The company I built and co-own", "#exactimentech", "entrepreneur business startup exact hosting laravel website builder"],
   ["IllusionllI", "My own operating system", "#illusionlli", "os linux rust illusion"],
   ["PAYDAY 3 mods", "Unmask Mod, Ghost Mod, Parkour Unleashed", "#mods", "nexus game modding payday3"],
   ["Boardzz", "Playable soundboard", "#boardzz", "sound audio app"],
@@ -239,7 +239,7 @@ const narrow = matchMedia("(max-width: 860px)");
 const pad = (text, size) => narrow.matches ? text + ": " : text + " ".repeat(Math.max(1, size - text.length));
 const commands = {
   help: () => ["whoami      who I am", "skills      what I work with", "projects    everything I have built", "open <name> jump to a project, e.g. open vroom", "certs       my certificates", "contact     where to find me", "ghost       switch Ghost Mod on or off", "boot        start IllusionllI", "clear       empty the screen"],
-  whoami: () => ["Abdullah Alqurshi, online as Harty Prac", "Pen tester, freelance developer, co-owner of ExactiMenTech", "Computer Science student at Effat University, Jeddah"],
+  whoami: () => ["Abdullah Alqurshi, online as Harty Prac", "Entrepreneur, pen tester and freelance developer", "Built ExactiMenTech from the ground up, co-owner", "Computer Science student at Effat University, Jeddah"],
   skills: () => skillRows.map(([name, list]) => pad(name, 19) + list),
   projects: () => places.slice(0, 12).map(([name, about]) => pad(name, 27) + about),
   certs: () => all(".certGrid b").map(item => "✓ " + item.textContent),
