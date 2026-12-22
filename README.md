@@ -14,6 +14,7 @@ Plain HTML, CSS and JavaScript. No framework, no build step, no CDN. The 3D engi
 - Switch on **Ghost Mod** and watch the eye lose you
 - Boot IllusionllI
 - Play Boardzz with the number keys
+- Draw walls and race four search algorithms
 - Pull the plug on UPS Assistant
 - Seal a PassForge pass, then change one letter
 - Type `help` in the terminal
@@ -26,6 +27,7 @@ css/style.css     styles, brand colours at the top
 js/stage.js       the WebGL2 particle engine and every shape
 js/worlds.js      the live scenes on the world tiles
 js/script.js      interactions: showroom, pass, boot, builder, soundboard, search, terminal
+js/ai.js          search race (BFS, DFS, greedy, A*) and the Mercy AI rules
 js/tastes.js      small demos of tasteEngine, UPS Assistant, Season Pass, PassForge and the recompiler
 data/car.bin      point cloud of the Vroom car (24,000 points, 12 bytes each)
 images/           screenshots, renders and certificates

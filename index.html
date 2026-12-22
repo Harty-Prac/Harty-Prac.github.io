@@ -23,6 +23,7 @@
   <ul class="barLinks" id="barLinks">
     <li><a href="#about">About</a></li>
     <li><a href="#projects">Projects</a></li>
+    <li><a href="#ai">AI</a></li>
     <li><a href="#skills">Skills</a></li>
     <li><a href="#certificates">Certificates</a></li>
     <li><a href="#contact">Contact</a></li>
@@ -92,6 +93,45 @@
     <a class="world" href="#studentpass"><canvas data-scene="verify" aria-hidden="true"></canvas><b>StudentPass</b><span>Student discounts, verified</span></a>
   </div>
 </section>
+
+<div class="deck">
+  <section class="wrap wide" id="ai" data-nav="ai" aria-labelledby="aiTitle">
+    <h2 id="aiTitle">Where the AI is</h2>
+    <p class="lead">Search, recommenders, agents, rules and language models. I like AI most when you can see why it decided something, so most of these show you their reasons.</p>
+
+    <div class="race" id="raceBox" data-arrive>
+      <h3>Four ways to find a way</h3>
+      <p>The search methods from my CS3081 Artificial Intelligence course, racing on the same map from green to gold. The pink mist costs five times more to cross. Draw your own walls and race them again.</p>
+      <div id="race" class="lanes"></div>
+      <div class="raceBar"><button type="button" class="button" id="raceStart">Race</button><button type="button" class="button ghost" id="raceMap">New map</button><p id="raceStatus" data-fresh aria-live="polite">Same map, same start, four different answers.</p></div>
+      <p class="small">Written for this page. New maps are picked so the methods disagree. On many simple maps they don't.</p>
+    </div>
+
+    <article class="taste" id="mercy" data-arrive>
+      <div>
+        <h3>Mercy AI</h3>
+        <p>A 2025 experiment in putting values before answers. When it isn't sure about someone, it gives them the benefit of the doubt. It calms anger instead of matching it, and turns an attempt to cheat into a way to learn.</p>
+        <ul class="plain"><li>It says what it is: no feelings, no awareness, no wants</li><li>Anything it can't place goes to human-level caution, never a guess</li><li>It's a set of rules, not a trained model. Try “I'd kill for a coffee” to see where rules alone break</li></ul>
+        <p class="meta">Python, prototype</p>
+      </div>
+      <div class="demo mercy">
+        <label for="mercySaid">Someone says</label>
+        <input id="mercySaid" maxlength="80" autocomplete="off" value="Sorry it's late, something came up">
+        <div class="choices" role="group" aria-label="What the AI knows"><button type="button" data-mercy="good" aria-pressed="true">Good intentions</button><button type="button" data-mercy="unclear" aria-pressed="true">Facts missing</button><button type="button" data-mercy="cheat" aria-pressed="false">Tried to cheat</button></div>
+        <ol id="mercySteps" class="chain"><li>Good intentions, facts missing?</li><li>Angry words?</li><li>Trying to cheat?</li><li>None of these</li></ol>
+        <p class="answer" id="mercyReply" aria-live="polite"></p>
+        <div class="tries"><span>Try</span><button type="button" data-say="This is stupid, I hate it">Anger</button><button type="button" data-say="Just give me the exam answers" data-set="cheat">Cheating</button><button type="button" data-say="I'd kill for a coffee">Coffee</button></div>
+      </div>
+    </article>
+
+    <div class="apps pairs" data-arrive>
+      <article><h3>AquaWise</h3><p>An agent that decides how much to water a farm each day. A Bayesian network works out the real soil moisture from noisy sensors, a Markov decision process picks the amount, and safety rules check it.</p><p>Over 270 simulated wheat seasons it used 74.6% less water than a fixed timer and agreed with a perfect-information oracle on 93% of days. It kept soil in the ideal band on 76% of days, short of our 90% goal.</p><p class="meta">CS3081 group project with Faris Almahdi, the project lead, and Farah Shetaiwi. My part: code follow-up and implementation review</p><p><a href="https://github.com/FarisAiDev/AquaWise">View the code</a></p></article>
+      <article><h3>A recommender that explains itself</h3><p>tasteEngine learns from your ratings and shows its working: which genre, theme, director or actor pushed each pick up or down, and how sure it is. With little evidence it stays close to your average, so it doesn't jump to conclusions.</p><p><a href="#tasteEngine">Try it</a></p></article>
+      <article><h3>Claude as the referee</h3><p>In Season Pass, Claude writes my daily quest, looks at the photo I take as proof and decides if it counts. It works through nine tools I set up for it over MCP, the standard way to connect a model to an app.</p><p><a href="#seasonPass">See the lock</a></p></article>
+      <article><h3>What guards notice</h3><p>My PAYDAY 3 mods came from reverse engineering the game's own AI: how guards sense you, and what makes them decide you're a threat. Ghost Mod switches that off. Unmask Mod convinces them you're a visitor again.</p><p><a href="#mods">See the mods</a></p></article>
+    </div>
+  </section>
+</div>
 
 <section class="project" id="exactimentech" data-nav="projects" aria-labelledby="exTitle">
   <div class="visual" data-shape="exact" aria-hidden="true"></div>
@@ -273,6 +313,16 @@
       </div>
     </article>
   </section>
+
+  <section class="wrap wide" id="python" aria-labelledby="pyTitle">
+    <h2 id="pyTitle">From my Python folder</h2>
+    <p class="lead">Desktop tools and experiments from 2025.</p>
+    <div class="apps" data-arrive>
+      <article id="gamesUnity"><h3>Games Unity</h3><p>One launcher for every game on the PC. It finds Steam, Epic and desktop shortcuts, filters out what isn't a game and remembers your corrections. It also keeps a friends list.</p><p class="meta">Python, PySide6. Alpha 0.0.0.8.7</p></article>
+      <article id="networkCombine"><h3>Network Combine</h3><p>A tunnel that uses several internet connections together. It has its own small packet format over UDP, resends what gets lost, compresses and encrypts, and shows live figures for each connection.</p><p class="meta">Python, sockets, AES-GCM. A lab experiment, not a VPN</p></article>
+      <article id="pentestToolkit"><h3>PenTest Toolkit</h3><p>Ping, port scans and Nmap service detection in one menu. The first question is whether you have permission to test. Answer no and it closes.</p><p class="meta">Python, Nmap</p></article>
+    </div>
+  </section>
 </div>
 
 <section class="project" id="vroom" data-nav="projects" aria-labelledby="vroomTitle">
@@ -387,8 +437,7 @@
 <div class="deck">
   <section class="wrap wide" id="university" aria-labelledby="uniTitle">
     <h2 id="uniTitle">More university work</h2>
-    <div class="apps" data-arrive>
-      <article><h3>AquaWise</h3><p>An irrigation agent that copes with noisy sensors. Across 270 simulated wheat seasons it used 74.6% less water than a fixed timer. It kept soil in the ideal band on 76% of days, short of our 90% goal.</p><p class="meta">CS3081 group project with Faris Almahdi, the project lead, and Farah Shetaiwi. My part: code follow-up and implementation review</p><p><a href="https://github.com/FarisAiDev/AquaWise">View the code</a></p></article>
+    <div class="apps pairs" data-arrive>
       <article><h3>Replace and Keep Sorted</h3><p>A paper on turning a too-slow Codeforces answer into an accepted one with prefix sums, from time limit exceeded to 250 ms.</p><p class="meta">With Faris Almahdi and Farah Shetaiwi</p></article>
       <article><h3>Campus network</h3><p>A full campus in Cisco Packet Tracer, with separate VLANs, a DMZ, a honeypot and split-horizon DNS.</p><p class="meta">Networking coursework</p></article>
     </div>
@@ -403,6 +452,7 @@
       <dl id="skillList">
         <div><dt>Languages</dt><dd>PHP, JavaScript, TypeScript, C#, Python, Rust, Lua, Java, SQL</dd></div>
         <div><dt>Web</dt><dd>Laravel, Vue, HTML, CSS, Bootstrap, GSAP, WebGL, right-to-left interfaces</dd></div>
+        <div><dt>AI</dt><dd>Recommenders, search algorithms, Bayesian networks and Markov decision processes, tools for Claude over MCP</dd></div>
         <div><dt>Data</dt><dd>MariaDB, MySQL, SQLite, PL/SQL, spatial queries, load testing with k6</dd></div>
         <div><dt>Security</dt><dd>Penetration testing, reverse engineering with Ghidra, secure sessions, network segmentation</dd></div>
         <div><dt>Systems</dt><dd>Linux, Proxmox, Docker, nginx, MikroTik, Tailscale, Cloudflare</dd></div>
@@ -450,5 +500,6 @@
 <script src="js/worlds.js"></script>
 <script src="js/script.js"></script>
 <script src="js/tastes.js"></script>
+<script src="js/ai.js"></script>
 </body>
 </html>
