@@ -2,27 +2,31 @@
 
 **Live site:** https://harty-prac.github.io
 
-Plain HTML, CSS and JavaScript. No framework, no build step, no CDN.
+Everything on the page is made from the same 24,000 shards of light. As you scroll, they rebuild themselves into each project: a car, a student pass, an operating system logo, an eye, a company, a sound wave.
 
-## Projects featured
+Plain HTML, CSS and JavaScript. No framework, no build step, no CDN. The 3D engine is written from scratch in WebGL2.
 
-| Project | What it is |
-|---|---|
-| Vroom | Car showroom web app in plain PHP (team project) |
-| StudentPass | Student discount platform with rotating QR passes (team project) |
-| IllusionllI | My own Linux-based operating system |
-| PAYDAY 3 mods | Unmask Mod, Ghost Mod, Parkour Unleashed |
-| ExactiMenTech | Saudi website builder and hosting company |
-| Boardzz, tasteEngine, Season Pass, UPS Assistant, PassForge | Apps |
+## Things to try
+
+- Press **Ctrl K** (or tap Search) to jump anywhere
+- Drag the car, click any shape
+- Scan the StudentPass twice
+- Switch on **Ghost Mod** and watch the eye lose you
+- Boot IllusionllI
+- Play Boardzz with the number keys
+- Type `help` in the terminal
 
 ## Structure
 
 ```
 index.html        page content
-css/style.css     styles, with the paint themes at the top
-js/script.js      paint picker, car views, screen tabs, boot animation
-images/           screenshots and car renders
-fonts/            Archivo, self-hosted (SIL Open Font Licence)
+css/style.css     styles, brand colours at the top
+js/stage.js       the WebGL2 particle engine and every shape
+js/worlds.js      the live scenes on the world tiles
+js/script.js      interactions: showroom, pass, boot, builder, soundboard, search, terminal
+data/car.bin      point cloud of the Vroom car (24,000 points, 12 bytes each)
+images/           screenshots, renders and certificates
+fonts/            Chakra Petch and IBM Plex, self-hosted (SIL Open Font Licence)
 ```
 
 ## Run locally
@@ -31,6 +35,14 @@ fonts/            Archivo, self-hosted (SIL Open Font Licence)
 python -m http.server 8000
 ```
 
-Then open http://localhost:8000.
+Then open http://localhost:8000. Opening the file directly also works, but the car shape needs a server.
 
-Team members are credited on each project. The Vroom cars are fictional, and their pictures are AI-generated.
+## Accessibility
+
+The pause button in the top bar stops all motion, and the site respects the system's reduced motion setting. Without WebGL2 the page falls back to plain text and pictures.
+
+## Credits
+
+- Team members are credited on each project.
+- The Vroom cars are fictional, and their pictures are AI-generated.
+- The car point cloud is sampled from the project's 3D model, based on [CarConcept](https://github.com/KhronosGroup/glTF-Sample-Assets/tree/main/Models/CarConcept) by Eric Chadwick, Darmstadt Graphics Group, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Changes: converted to points, interior removed.

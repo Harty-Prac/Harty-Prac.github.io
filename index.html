@@ -1,60 +1,59 @@
 <!DOCTYPE html>
-<html lang="en-GB" data-paint="red">
+<html lang="en-GB">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Abdullah Alqurshi (Harty Prac) | Portfolio</title>
-  <meta name="description" content="Abdullah Alqurshi, known online as Harty Prac: web platforms, an operating system, game mods and Windows tools. Computer Science at Effat University, Jeddah.">
+  <meta name="description" content="Abdullah Alqurshi, known online as Harty Prac: web platforms, an operating system, game mods and Windows apps. Computer Science at Effat University, Jeddah.">
   <meta property="og:title" content="Abdullah Alqurshi (Harty Prac) | Portfolio">
-  <meta property="og:description" content="Web platforms, an operating system, game mods and Windows tools.">
+  <meta property="og:description" content="Web platforms, an operating system, game mods and Windows apps.">
   <meta property="og:image" content="https://harty-prac.github.io/images/share.jpg">
-  <meta name="theme-color" content="#0a0c0e">
+  <meta name="theme-color" content="#08040f">
   <link rel="icon" href="images/favicon.svg" type="image/svg+xml">
-  <link rel="preload" href="fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="fonts/chakraPetch700.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
+<canvas id="stage" aria-hidden="true"></canvas>
 
-<nav class="navbar" aria-label="Main">
-  <a href="#home" class="logo">Abdullah Alqurshi</a>
-  <button class="menuButton" aria-expanded="false" aria-controls="navLinks">Menu</button>
-  <ul class="navLinks" id="navLinks">
+<nav class="bar" aria-label="Main">
+  <a href="#home" class="mark">Harty Prac</a>
+  <button type="button" id="searchButton" class="searchButton"><span>Search</span><kbd>Ctrl K</kbd></button>
+  <ul class="barLinks" id="barLinks">
     <li><a href="#about">About</a></li>
     <li><a href="#projects">Projects</a></li>
     <li><a href="#skills">Skills</a></li>
     <li><a href="#certificates">Certificates</a></li>
     <li><a href="#contact">Contact</a></li>
   </ul>
+  <p class="meters" aria-hidden="true"><span><b id="fps">60</b> fps</span><span><b id="shardCount">24,000</b> shards</span></p>
+  <button type="button" id="motionButton" class="motionButton" aria-pressed="false" aria-label="Pause animations"><i></i></button>
+  <button type="button" id="menuButton" class="menuButton" aria-expanded="false" aria-controls="barLinks">Menu</button>
 </nav>
 
 <main id="main">
 
 <header id="home" class="hero">
-  <img class="heroCar paintable" src="images/hartyStudio.webp" width="1376" height="768" alt="Vroom Harty, a low red concept hypercar in a dark studio" fetchpriority="high">
   <div class="heroText">
-    <h1>Abdullah<br>Alqurshi</h1>
-    <p class="heroLead">Online I'm Harty Prac. I build web platforms, an operating system, game mods and Windows tools. Then I test them until they break, and fix what broke.</p>
-    <p class="heroActions"><a class="button" href="#projects">See the projects</a><a class="textLink" href="https://github.com/Harty-Prac">GitHub</a></p>
+    <h1><span class="hiddenText">Abdullah Alqurshi</span><svg class="nameArt" viewBox="0 0 1000 326" aria-hidden="true"><defs><g id="nameLetters"><path pathLength="1" style="--i:0" d="M18 142 54 18H70L106 142"/><path pathLength="1" style="--i:1" d="M138 18H214L233 37V46L219 76H164"/><path pathLength="1" style="--i:2" d="M219 76 233 106V116L214 134H146V36"/><path pathLength="1" style="--i:3" d="M266 18H338L361 41V111L338 134H274V36"/><path pathLength="1" style="--i:4" d="M402 10V112L424 134H490V10"/><path pathLength="1" style="--i:5" d="M530 10V112L552 134H616"/><path pathLength="1" style="--i:6" d="M648 10V112L670 134H734"/><path pathLength="1" style="--i:7" d="M766 142 802 18H818L854 142"/><path pathLength="1" style="--i:8" d="M894 10V142"/><path pathLength="1" style="--i:9" d="M982 10V142"/><path pathLength="1" style="--i:10" d="M913 76H982"/><path pathLength="1" style="--i:11" d="M18 312 54 188H70L106 312"/><path pathLength="1" style="--i:12" d="M146 180V282L168 304H232"/><path pathLength="1" style="--i:13" d="M351 253V211L328 188H287L264 211V281L287 304H314"/><path pathLength="1" style="--i:14" d="M317 257 356 312"/><path pathLength="1" style="--i:15" d="M392 180V282L414 304H480V180"/><path pathLength="1" style="--i:16" d="M512 188H588L607 207V218L590 251H538"/><path pathLength="1" style="--i:17" d="M520 206V312"/><path pathLength="1" style="--i:18" d="M570 251 608 312"/><path pathLength="1" style="--i:19" d="M737 188H670L648 207V216L663 246H720L735 276V286L714 304H646"/><path pathLength="1" style="--i:20" d="M776 180V312"/><path pathLength="1" style="--i:21" d="M864 180V312"/><path pathLength="1" style="--i:22" d="M795 246H864"/><path pathLength="1" style="--i:23" d="M904 180V312"/></g><mask id="nameCut" maskUnits="userSpaceOnUse" x="-20" y="-20" width="1040" height="366"><rect x="-20" y="-20" width="1040" height="366" fill="#fff"/><rect class="nameScan" x="-20" y="-30" width="1040" height="7" fill="#000"/></mask></defs><g mask="url(#nameCut)"><use href="#nameLetters" class="nameDepth" transform="translate(7 8)"/><use href="#nameLetters" class="nameFace"/><path class="shard" d="M960 180H990V312H936V204Z"/></g></svg></h1>
+    <p class="heroLead">Online I'm Harty Prac. I build web platforms, an operating system, game mods and Windows apps. Then I test them until they break, and fix what broke.</p>
+    <p class="actions"><a class="button" href="#projects">Enter the worlds</a><a class="button ghost" href="https://github.com/Harty-Prac">GitHub</a></p>
   </div>
-  <fieldset class="paints">
-    <legend>Vroom Harty paint: <span id="paintName">ATIK Red</span></legend>
-    <div>
-      <button type="button" data-set="red" aria-pressed="true"><i></i><span>ATIK Red</span></button>
-      <button type="button" data-set="purple" aria-pressed="false"><i></i><span>Exacti Purple</span></button>
-      <button type="button" data-set="magenta" aria-pressed="false"><i></i><span>Afterparty Magenta</span></button>
-      <button type="button" data-set="stone" aria-pressed="false"><i></i><span>Headington Stone</span></button>
+  <figure class="portrait" data-shape="arena" data-kind="arena">
+    <div class="frame">
+      <img src="images/profile.jpg" width="1200" height="1200" alt="Abdullah Alqurshi in a black coat, standing in front of Westminster Cathedral in London" fetchpriority="high">
+      <img class="slice one" src="images/profile.jpg" alt="" aria-hidden="true"><img class="slice two" src="images/profile.jpg" alt="" aria-hidden="true">
     </div>
-  </fieldset>
+    <svg class="reticle" viewBox="0 0 400 400" aria-hidden="true"><circle class="ticks" cx="200" cy="200" r="190" pathLength="360"/><circle class="arcs" cx="200" cy="200" r="180" pathLength="360"/><circle class="sweep" cx="200" cy="200" r="197" pathLength="360"/></svg>
+  </figure>
 </header>
 
-<section id="about" class="about wrap">
-  <h2>From Oxford to Jeddah</h2>
-  <div class="aboutGrid">
-    <img class="portrait" src="images/profile.jpg" width="673" height="897" alt="Abdullah Alqurshi in a black coat on a London street" loading="lazy">
-    <div class="aboutText">
-      <p>I'm a pen tester and freelance developer. I studied IT in Oxford and spent about seven years in England before coming back to Saudi Arabia, where I'm now studying Computer Science at Effat University.</p>
-      <p>I also co-manage ExactiMenTech, a Saudi web and game hosting company. Most of what I make starts with something I wanted and couldn't find: a soundboard, a film recommender, a desktop that looks the way I think one should.</p>
+<section id="about" class="about wrap" data-nav="about">
+  <div class="aboutText" data-arrive>
+    <h2>From Oxford to Jeddah</h2>
+    <p>I'm a pen tester and freelance developer. I studied IT in Oxford and spent about seven years in England before coming back to Saudi Arabia, where I'm now studying Computer Science at Effat University.</p>
+    <p>I also co-manage ExactiMenTech, a Saudi web and game hosting company. Most of what I make starts with something I wanted and couldn't find: a soundboard, a film recommender, a desktop that looks the way I think one should.</p>
     <dl class="facts">
       <div><dt>Studying</dt><dd>BSc Computer Science, Effat University</dd></div>
       <div><dt>Before that</dt><dd>Studied IT in Oxford</dd></div>
@@ -62,100 +61,105 @@
       <div><dt>Focus</dt><dd>Web platforms, security, reverse engineering</dd></div>
       <div><dt>Based in</dt><dd>Jeddah, Saudi Arabia</dd></div>
     </dl>
-    </div>
+  </div>
+  <div class="log" data-arrive>
+    <h3>Build log</h3>
+    <p class="small">Real entries from my own project notes, 2026.</p>
+    <ol>
+      <li><time>21 Dec</time><b>IllusionllI</b><span>first full signed ISO built</span></li>
+      <li><time>21 Dec</time><b>tasteEngine</b><span>film catalogue refreshed by itself, again</span></li>
+      <li><time>08 Dec</time><b>IllusionllI</b><span>decision: Secure Boot stays on, always</span></li>
+      <li><time>06 Dec</time><b>IllusionllI</b><span>the native Rust desktop is now the default</span></li>
+      <li class="good"><time>02 Dec</time><b>StudentPass</b><span>Octane run: 395,512 requests, 0 errors</span></li>
+      <li class="good"><time>02 Dec</time><b>StudentPass</b><span>fixed: narrower row locks, retries on deadlock</span></li>
+      <li class="bad"><time>02 Dec</time><b>StudentPass</b><span>first load test: 6,789 deadlocks</span></li>
+      <li class="good"><time>09 Nov</time><b>Vroom</b><span>fixed: lockout counter read values SQL had already changed</span></li>
+      <li class="good"><time>09 Nov</time><b>Vroom</b><span>tested: app database user can't run DROP</span></li>
+      <li class="bad"><time>09 Nov</time><b>Vroom</b><span>rejected: AI-made 3D car, blobby mesh, no glass</span></li>
+      <li><time>24 Oct</time><b>Boardzz</b><span>first public commit, GPL-3.0</span></li>
+    </ol>
   </div>
 </section>
 
-<div id="projects">
+<section id="projects" class="worlds" data-nav="projects" aria-labelledby="worldsTitle">
+  <div class="wrap wide"><h2 id="worldsTitle">Pick a world</h2></div>
+  <div class="worldRow">
+    <a class="world" href="#vroom"><canvas data-scene="drive" aria-hidden="true"></canvas><b>Vroom</b><span>Car showroom web app</span></a>
+    <a class="world" href="#studentpass"><canvas data-scene="verify" aria-hidden="true"></canvas><b>StudentPass</b><span>Student discounts, verified</span></a>
+    <a class="world" href="#illusionlli"><canvas data-scene="boot" aria-hidden="true"></canvas><b class="asIs">IllusionllI</b><span>My own operating system</span></a>
+    <a class="world" href="#mods"><canvas data-scene="stealth" aria-hidden="true"></canvas><b>Mods</b><span>PAYDAY 3 stealth</span></a>
+    <a class="world" href="#exactimentech"><canvas data-scene="build" aria-hidden="true"></canvas><b>Exacti</b><span>Websites and hosting</span></a>
+    <a class="world" href="#boardzz"><canvas data-scene="sound" aria-hidden="true"></canvas><b>Apps</b><span>Boardzz and friends</span></a>
+  </div>
+</section>
 
-<section class="vroom" id="vroom" aria-labelledby="vroomTitle">
-  <div class="wrap">
-    <div class="projectHead">
-      <h2 id="vroomTitle">Vroom</h2>
-      <p>A showroom for a car company that doesn't exist. Browse six concept cars, pick a paint, switch between riyals and pounds, and send a purchase request that an admin reviews.</p>
-    </div>
+<section class="project" id="vroom" data-nav="projects" aria-labelledby="vroomTitle">
+  <div class="visual grab" data-shape="car" data-kind="car" aria-hidden="true"></div>
+  <div class="panel">
+    <h2 id="vroomTitle">Vroom</h2>
+    <p class="lead">A showroom for a car company that doesn't exist. Browse six concept cars, pick a paint, switch between riyals and pounds, and send a purchase request that an admin reviews.</p>
+    <ul class="plain">
+      <li><b>Plain PHP 8.2, no framework.</b> Prepared statements only, ten tables, ten foreign keys.</li>
+      <li><b>Accounts that resist guessing.</b> Argon2id hashes, lockout after repeated failures, single-use reset tokens.</li>
+      <li><b>A strict content policy.</b> No inline scripts, no CDN. Every library is served locally.</li>
+      <li><b>Prices set by the server.</b> A tampered total in the browser changes nothing.</li>
+      <li><b>A database user that can't drop tables.</b> It can only select, insert, update and delete.</li>
+    </ul>
+    <p class="credit"><b>My part:</b> project lead. <b>Team:</b> Faris Almahdi and Farah Shetaiwi. CS2111 Web Application Development, Fall 2026.</p>
   </div>
-  <div class="turntable" id="turntable">
-    <img class="paintable on" src="images/hartySide.webp" width="1376" height="768" alt="Vroom Harty from the side" loading="lazy">
-    <img class="paintable" src="images/hartyFront.webp" width="1376" height="768" alt="Vroom Harty from the front" loading="lazy">
-    <img class="paintable" src="images/hartyRear.webp" width="1376" height="768" alt="Vroom Harty from the rear" loading="lazy">
-  </div>
-  <div class="wrap">
-    <div class="viewButtons" role="group" aria-label="View of the car">
-      <button type="button" aria-pressed="true">Side</button><button type="button" aria-pressed="false">Front</button><button type="button" aria-pressed="false">Rear</button>
-    </div>
-    <div class="carCard">
-      <div><h3>Vroom Harty</h3><p>Headington born. ATIK raised. The founding hypercar, built for Headington hills by day and Park End Street by night.</p></div>
+</section>
+
+<div class="deck">
+  <div class="showroom" id="showroom" data-colour="purple">
+    <img class="showroomView on" id="viewStudio" src="images/hartyStudio.webp" width="1376" height="768" alt="Vroom Harty, a low concept hypercar in a dark studio" loading="lazy">
+    <img class="showroomView lit" id="viewSide" src="images/hartySide.webp" width="1376" height="768" alt="Vroom Harty from the side" loading="lazy">
+    <img class="showroomView lit" id="viewFront" src="images/hartyFront.webp" width="1376" height="768" alt="Vroom Harty from the front" loading="lazy">
+    <img class="showroomView lit" id="viewRear" src="images/hartyRear.webp" width="1376" height="768" alt="Vroom Harty from the rear" loading="lazy">
+    <div class="showroomHud">
+      <div class="carName"><h3>Vroom Harty</h3><p>Headington born. ATIK raised.</p></div>
       <dl class="stats">
-        <div><dt>Power</dt><dd>966 hp</dd></div><div><dt>Top speed</dt><dd>398 km/h</dd></div><div><dt>0 to 100</dt><dd>1.6 s</dd></div><div><dt>From</dt><dd>SAR 9,047,047</dd></div>
+        <div><dt>Power</dt><dd>966 hp</dd></div><div><dt>Top speed</dt><dd>398 km/h</dd></div><div><dt>0 to 100</dt><dd>1.6 s</dd></div><div><dt>Price</dt><dd id="paintPrice">SAR 9,142,047</dd></div>
       </dl>
-    </div>
-    <div class="twoCol">
-      <div>
-        <h3>The full lineup</h3>
-        <div class="tableScroll"><table>
-          <thead><tr><th scope="col">Car</th><th scope="col">Type</th><th scope="col">Power</th><th scope="col">Top speed</th><th scope="col">0 to 100</th></tr></thead>
-          <tbody>
-            <tr class="mine"><th scope="row">Harty</th><td>Hypercar</td><td>966 hp</td><td>398 km/h</td><td>1.6 s</td></tr>
-            <tr><th scope="row">Faris</th><td>Hypercar</td><td>999 hp</td><td>405 km/h</td><td>1.7 s</td></tr>
-            <tr><th scope="row">Farah</th><td>Hypercar</td><td>947 hp</td><td>390 km/h</td><td>1.5 s</td></tr>
-            <tr><th scope="row">Phantom</th><td>Coupe</td><td>609 hp</td><td>299 km/h</td><td>2.9 s</td></tr>
-            <tr><th scope="row">Mirage</th><td>Roadster</td><td>777 hp</td><td>320 km/h</td><td>2.5 s</td></tr>
-            <tr><th scope="row">Ecstatic</th><td>Electric</td><td>1,450 hp</td><td>400 km/h</td><td>1.5 s</td></tr>
-          </tbody></table></div>
-        <p class="small">Three cars are named after the team. The top speed record went to Faris, and the quickest launch of the three to Farah.</p>
-      </div>
-      <div>
-        <h3>Under the bodywork</h3>
-        <ul class="plain">
-          <li><b>Plain PHP 8.2, no framework.</b> MySQLi with prepared statements only, ten tables, ten foreign keys.</li>
-          <li><b>Accounts that resist guessing.</b> Argon2id hashes, lockout after repeated failures, single-use reset tokens.</li>
-          <li><b>A strict content policy.</b> No inline scripts or styles, no CDN. Every library is served locally.</li>
-          <li><b>Prices set by the server.</b> A tampered total in the browser changes nothing.</li>
-          <li><b>A database user that can't drop tables.</b> It can only select, insert, update and delete.</li>
-        </ul>
+      <div class="controls">
+        <div role="group" aria-label="Paint" class="paints">
+          <button type="button" data-paint="purple" data-name="Exacti Purple" data-extra="95000" aria-pressed="true" aria-label="Exacti Purple"></button>
+          <button type="button" data-paint="red" data-name="ATIK Red" data-extra="60000" aria-pressed="false" aria-label="ATIK Red"></button>
+          <button type="button" data-paint="magenta" data-name="Afterparty Magenta" data-extra="120000" aria-pressed="false" aria-label="Afterparty Magenta"></button>
+          <button type="button" data-paint="stone" data-name="Headington Stone" data-extra="0" aria-pressed="false" aria-label="Headington Stone"></button>
+          <span id="paintName" aria-live="polite">Exacti Purple</span>
+        </div>
+        <div role="group" aria-label="View" class="viewButtons">
+          <button type="button" data-view="viewStudio" aria-pressed="true">Studio</button><button type="button" data-view="viewSide" aria-pressed="false">Side</button><button type="button" data-view="viewFront" aria-pressed="false">Front</button><button type="button" data-view="viewRear" aria-pressed="false">Rear</button>
+        </div>
       </div>
     </div>
-    <p class="credit"><b>My part:</b> project lead. <b>Team:</b> Faris Almahdi and Farah Shetaiwi. CS2111 Web Application Development, Fall 2026. The cars are fictional and the pictures are AI-generated concepts.</p>
   </div>
-</section>
+  <div class="wrap lineup" data-arrive>
+    <h3>The full lineup</h3>
+    <div class="scroll"><table>
+      <thead><tr><th scope="col">Car</th><th scope="col">Type</th><th scope="col">Power</th><th scope="col">Top speed</th><th scope="col">0 to 100</th></tr></thead>
+      <tbody>
+        <tr class="mine"><th scope="row">Harty</th><td>Hypercar</td><td>966 hp</td><td>398 km/h</td><td>1.6 s</td></tr>
+        <tr><th scope="row">Faris</th><td>Hypercar</td><td>999 hp</td><td>405 km/h</td><td>1.7 s</td></tr>
+        <tr><th scope="row">Farah</th><td>Hypercar</td><td>947 hp</td><td>390 km/h</td><td>1.5 s</td></tr>
+        <tr><th scope="row">Phantom</th><td>Coupe</td><td>609 hp</td><td>299 km/h</td><td>2.9 s</td></tr>
+        <tr><th scope="row">Mirage</th><td>Roadster</td><td>777 hp</td><td>320 km/h</td><td>2.5 s</td></tr>
+        <tr><th scope="row">Ecstatic</th><td>Electric</td><td>1,450 hp</td><td>400 km/h</td><td>1.5 s</td></tr>
+      </tbody></table></div>
+    <p class="small">Three cars are named after the team. The top speed record went to Faris, and the quickest launch of the three to Farah. The cars are fictional and the pictures are AI-generated concepts. The hologram is sampled from the project's 3D model, based on <a href="https://github.com/KhronosGroup/glTF-Sample-Assets/tree/main/Models/CarConcept">CarConcept</a> by Eric Chadwick, Darmstadt Graphics Group (<a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>).</p>
+  </div>
+</div>
 
-<section class="pass" id="studentpass" aria-labelledby="passTitle">
-  <div class="wrap">
-    <div class="projectHead">
-      <h2 id="passTitle">StudentPass</h2>
-      <p>Verify once that you're a student, find discounts on a map, and redeem them with a QR code that changes every minute. My idea, and I built the working app: student, cashier, merchant and admin sides, in Arabic and English.</p>
+<section class="project flip" id="studentpass" data-nav="projects" aria-labelledby="passTitle">
+  <div class="visual" data-shape="phone" data-kind="phone" aria-hidden="true"></div>
+  <div class="panel">
+    <h2 id="passTitle" class="asIs">StudentPass</h2>
+    <p class="lead">Verify once that you're a student, find discounts on a map, and redeem them with a QR code that changes every minute. My idea, and I built the working app: student, cashier, merchant and admin sides, in Arabic and English.</p>
+    <div class="scanner" id="scanner">
+      <button type="button" class="button" id="scanButton">Scan the pass</button>
+      <p><strong id="scanResult" aria-live="polite">Ready to scan</strong><span>New code in <b id="scanTimer">15</b> s. The real app takes 60.</span></p>
     </div>
-    <div class="tabs" role="tablist" aria-label="StudentPass screens">
-      <button role="tab" id="tab0" aria-controls="passShot" aria-selected="true" data-src="images/spStudent.webp" data-w="1800" data-h="915" data-alt="Four phone screens: verify, nearby map, an offer, and the student pass with its QR code">Student</button>
-      <button role="tab" id="tab1" aria-controls="passShot" aria-selected="false" tabindex="-1" data-src="images/spCashier.webp" data-w="1800" data-h="915" data-alt="Four phone screens: the scanner, then valid, invalid and network error results">Cashier</button>
-      <button role="tab" id="tab2" aria-controls="passShot" aria-selected="false" tabindex="-1" data-src="images/spMerchant.webp" data-w="1600" data-h="1139" data-alt="Merchant dashboard with ratings, redemptions per day and branches">Merchant</button>
-      <button role="tab" id="tab3" aria-controls="passShot" aria-selected="false" tabindex="-1" data-src="images/spArabic.webp" data-w="1600" data-h="1028" data-alt="The student pass and merchant dashboard in Arabic, right to left">Arabic</button>
-      <button role="tab" id="tab4" aria-controls="passShot" aria-selected="false" tabindex="-1" data-src="images/spOffers.webp" data-w="1800" data-h="915" data-alt="Offer list with merchant tiers, two offer pages and a recorded redemption">Offers and tiers</button>
-    </div>
-    <div class="shot" id="passShot" role="tabpanel" aria-labelledby="tab0" tabindex="0"><img src="images/spStudent.webp" width="1800" height="915" alt="Four phone screens: verify, nearby map, an offer, and the student pass with its QR code" loading="lazy"></div>
-    <p class="small">Prototype screens with demo data.</p>
-
-    <div class="stress">
-      <div class="stressText">
-        <h3>I load tested it with 100,000 simulated students</h3>
-        <p>The first run fell over. The database logged 6,789 deadlocks and almost a fifth of requests failed. I changed the isolation level, narrowed the row locks, added retries, and ran it again: zero errors. Moving to Laravel Octane then added 60% more capacity.</p>
-        <p>The target was 200 pass checks a second. It reached 160 on one shared PC, so that is still open.</p>
-      </div>
-      <div class="charts">
-        <figure><figcaption>Failed requests</figcaption>
-          <div class="bar"><span>First run</span><i style="--v:100%"></i><b>19.2%</b></div>
-          <div class="bar"><span>After fixes</span><i style="--v:0%"></i><b>0%</b></div>
-          <div class="bar"><span>With Octane</span><i style="--v:0%"></i><b>0%</b></div>
-        </figure>
-        <figure><figcaption>Pass checks a second, inside every speed target</figcaption>
-          <div class="bar"><span>After fixes</span><i style="--v:50%"></i><b>100</b></div>
-          <div class="bar"><span>With Octane</span><i style="--v:80%"></i><b>160</b></div>
-          <div class="bar goal"><span>Target</span><i style="--v:100%"></i><b>200</b></div>
-        </figure>
-      </div>
-    </div>
-    <ul class="plain cols">
+    <ul class="plain">
       <li><b>Screenshots don't work.</b> Each code is signed, lasts 60 seconds, and burns on first use.</li>
       <li><b>Nor does sending it to a friend.</b> A pass lives on one device and only opens within 500 m of the branch.</li>
       <li><b>Your location is never stored.</b> It's checked, then dropped.</li>
@@ -165,49 +169,89 @@
   </div>
 </section>
 
-<section class="os" id="illusionlli" aria-labelledby="osTitle">
-  <div class="wrap osGrid">
-    <div class="osStage"><svg id="osLogo" viewBox="0 0 120 120" role="img" aria-label="The IllusionllI logo, six vertical bars that fill clockwise as the system starts">
-      <defs><g id="bars"><polygon points="4,26 14,28 14,92 4,94"/><polygon points="22,8 32,10 32,110 22,112"/><polygon points="40,8 50,10 50,110 40,112"/><polygon points="70,10 80,8 80,112 70,110"/><polygon points="88,10 98,8 98,112 88,110"/><polygon points="106,28 116,26 116,94 106,92"/></g>
-      <mask id="sweep"><circle id="sweepRing" cx="60" cy="60" r="50" fill="none" stroke="#fff" stroke-width="100" pathLength="100" stroke-dasharray="100 100" transform="rotate(-90 60 60)"/></mask></defs>
-      <use href="#bars" class="barLine"/><use href="#bars" class="barFill" mask="url(#sweep)"/></svg>
-      <button type="button" class="replay" id="replay">Boot it again</button></div>
+<div class="deck">
+  <div class="wrap wide" data-arrive>
+    <div class="tabs" role="tablist" aria-label="StudentPass screens">
+      <button role="tab" id="tab0" aria-controls="passShot" aria-selected="true" data-src="images/spStudent.webp" data-w="1800" data-h="915" data-alt="Four phone screens: verify, nearby map, an offer, and the student pass with its QR code">Student</button>
+      <button role="tab" id="tab1" aria-controls="passShot" aria-selected="false" tabindex="-1" data-src="images/spCashier.webp" data-w="1800" data-h="915" data-alt="Four phone screens: the scanner, then valid, invalid and network error results">Cashier</button>
+      <button role="tab" id="tab2" aria-controls="passShot" aria-selected="false" tabindex="-1" data-src="images/spMerchant.webp" data-w="1600" data-h="1139" data-alt="Merchant dashboard with ratings, redemptions per day and branches">Merchant</button>
+      <button role="tab" id="tab3" aria-controls="passShot" aria-selected="false" tabindex="-1" data-src="images/spArabic.webp" data-w="1600" data-h="1028" data-alt="The student pass and merchant dashboard in Arabic, right to left">Arabic</button>
+      <button role="tab" id="tab4" aria-controls="passShot" aria-selected="false" tabindex="-1" data-src="images/spOffers.webp" data-w="1800" data-h="915" data-alt="Offer list with merchant tiers, two offer pages and a recorded redemption">Offers and tiers</button>
+    </div>
+    <div class="shot" id="passShot" role="tabpanel" aria-labelledby="tab0" tabindex="0"><img src="images/spStudent.webp" width="1800" height="915" alt="Four phone screens: verify, nearby map, an offer, and the student pass with its QR code" loading="lazy"></div>
+    <p class="small">Prototype screens with demo data.</p>
+  </div>
+  <div class="wrap stress" data-arrive>
     <div>
-      <h2 id="osTitle">IllusionllI</h2>
-      <p class="lead">My own Linux-based operating system, with a desktop that feels closer to a game than an office. Apps live in worlds: Study, Gaming, Hacking, Projects and Work.</p>
-      <ul class="plain">
-        <li><b>The desktop and system service are written in Rust.</b> About 49,000 lines so far.</li>
-        <li><b>Updates that can undo themselves.</b> Each one starts in a spare slot. If it never reaches the desktop, the old version comes back.</li>
-        <li><b>Mouse first.</b> Designed so you never have to type a command.</li>
-        <li><b>No telemetry.</b></li>
-      </ul>
-      <p class="credit"><b>Status:</b> version 0.0.0.2, running in virtual machines. My own PC is next.</p>
+      <h3>Load tested with 100,000 simulated students</h3>
+      <p>The first run fell over. The database logged 6,789 deadlocks and almost a fifth of requests failed. I changed the isolation level, narrowed the row locks, added retries, and ran it again: zero errors. Moving to Laravel Octane then added 60% more capacity.</p>
+      <p>The target was 200 pass checks a second. It reached 160 on one shared PC, so that is still open.</p>
     </div>
+    <div class="charts">
+      <figure><figcaption>Failed requests</figcaption>
+        <div class="meter"><span>First run</span><i style="--v:1"></i><b>19.2%</b></div>
+        <div class="meter"><span>After fixes</span><i style="--v:0"></i><b>0%</b></div>
+        <div class="meter"><span>With Octane</span><i style="--v:0"></i><b>0%</b></div>
+      </figure>
+      <figure><figcaption>Pass checks a second, inside every speed target</figcaption>
+        <div class="meter"><span>After fixes</span><i style="--v:.5"></i><b>100</b></div>
+        <div class="meter"><span>With Octane</span><i style="--v:.8"></i><b>160</b></div>
+        <div class="meter goal"><span>Target</span><i style="--v:1"></i><b>200</b></div>
+      </figure>
+    </div>
+  </div>
+</div>
+
+<section class="project" id="illusionlli" data-nav="projects" aria-labelledby="osTitle">
+  <div class="visual" data-shape="bars" data-kind="bars" aria-hidden="true"></div>
+  <div class="panel">
+    <h2 id="osTitle" class="asIs">IllusionllI</h2>
+    <p class="lead">My own Linux-based operating system, with a desktop that feels closer to a game than an office. Apps live in worlds, and this site borrows the idea.</p>
+    <p class="actions"><button type="button" class="button" id="bootButton">Boot it</button></p>
+    <ul class="plain">
+      <li><b>The desktop and system service are written in Rust.</b> About 49,000 lines so far.</li>
+      <li><b>Updates that can undo themselves.</b> Each one starts in a spare slot. If it never reaches the desktop, the old version comes back.</li>
+      <li><b>Mouse first.</b> Designed so you never have to type a command.</li>
+      <li><b>No telemetry.</b></li>
+    </ul>
+    <p class="credit"><b>Status:</b> version 0.0.0.2, running in virtual machines. My own PC is next.</p>
   </div>
 </section>
 
-<section class="mods wrap" id="mods" aria-labelledby="modsTitle">
-  <div class="projectHead">
+<div class="deck">
+  <div class="wrap wide osShots">
+    <figure data-arrive><img src="images/osHome.webp" width="1568" height="601" alt="The IllusionllI desktop: a system log, a Study strip, and glowing columns for Gaming, Hacking, Projects and Work" loading="lazy"><figcaption>Home. Every world has its own live scene. Shown from the design build.</figcaption></figure>
+    <figure data-arrive><img src="images/osGaming.webp" width="1568" height="601" alt="The Gaming world: a sunset over a neon grid, with Library, Launcher, Mods and Servers" loading="lazy"><figcaption>Inside the Gaming world.</figcaption></figure>
+  </div>
+</div>
+
+<section class="project flip" id="mods" data-nav="projects" aria-labelledby="modsTitle">
+  <div class="visual" data-shape="eye" data-kind="eye" aria-hidden="true"></div>
+  <div class="panel">
     <h2 id="modsTitle">PAYDAY 3 mods</h2>
-    <p>Three stealth mods, published on Nexus Mods as HartyPrac. They came out of reverse engineering how the game decides what guards can see and what you can do without a mask.</p>
+    <p class="lead">Three stealth mods, published on Nexus Mods as HartyPrac. They came out of reverse engineering how the game decides what guards can see and what you can do without a mask.</p>
+    <button type="button" class="ghostSwitch" id="ghostSwitch" role="switch" aria-checked="false"><i></i><b>Ghost Mod</b><span id="ghostNote">The eye is watching you. Switch it on.</span></button>
+    <ul class="modList">
+      <li><a href="https://www.nexusmods.com/payday3/mods/216"><b>Unmask Mod</b><strong>2.7k<small>downloads</small></strong><span>Take the mask back off and return to casing. Guards and civilians treat you as a visitor again.</span></a></li>
+      <li><a href="https://www.nexusmods.com/profile/HartyPrac/mods?gameId=5717"><b>Ghost Mod</b><strong>2.2k<small>downloads</small></strong><span>Walk past cops, guards and civilians without any of them noticing you.</span></a></li>
+      <li><a href="https://www.nexusmods.com/payday3/mods/239"><b>Parkour Unleashed</b><strong>1.8k<small>downloads</small></strong><span>Jump, run, vault, mantle and slide while unmasked.</span></a></li>
+    </ul>
+    <p class="credit">Nexus Mods figures, 22 December 2026. Written in Lua on UE4SS, with a custom C++ build of the loader where Lua couldn't reach.</p>
   </div>
-  <div class="tableScroll"><table class="modTable">
-    <thead><tr><th scope="col">Mod</th><th scope="col">What it does</th><th scope="col">Downloads</th><th scope="col">Endorsements</th></tr></thead>
-    <tbody>
-      <tr><th scope="row"><a href="https://www.nexusmods.com/payday3/mods/216">Unmask Mod</a></th><td>Take the mask back off and return to casing. Guards and civilians treat you as a visitor again.</td><td>2.7k</td><td>25</td></tr>
-      <tr><th scope="row"><a href="https://www.nexusmods.com/profile/HartyPrac/mods?gameId=5717">Ghost Mod</a></th><td>Walk past cops, guards and civilians without any of them noticing you.</td><td>2.2k</td><td>22</td></tr>
-      <tr><th scope="row"><a href="https://www.nexusmods.com/payday3/mods/239">Parkour Unleashed</a></th><td>Jump, run, vault, mantle and slide while unmasked.</td><td>1.8k</td><td>16</td></tr>
-    </tbody></table></div>
-  <p class="small">Nexus Mods figures, 22 December 2026. Written in Lua on UE4SS, with a custom C++ build of the loader where Lua couldn't reach.</p>
 </section>
 
-<section class="company" id="exactimentech" aria-labelledby="exTitle">
-  <div class="wrap">
-    <div class="projectHead">
-      <h2 id="exTitle">ExactiMenTech</h2>
-      <p>The Saudi company I co-manage. Customers build a website or online store by dragging blocks, and game server hosting comes next.</p>
+<section class="project" id="exactimentech" data-nav="projects" aria-labelledby="exTitle">
+  <div class="visual" data-shape="exact" aria-hidden="true"></div>
+  <div class="panel">
+    <h2 id="exTitle" class="asIs">ExactiMenTech</h2>
+    <p class="lead">The Saudi company I co-manage. Customers build a website or online store by dragging blocks, and game server hosting comes next.</p>
+    <div class="builder">
+      <div class="blocks" role="group" aria-label="Add a block">
+        <button type="button" data-block="top">Header</button><button type="button" data-block="banner">Banner</button><button type="button" data-block="goods">Products</button><button type="button" data-block="words">Text</button>
+      </div>
+      <div class="builderPage" id="builderPage"><p id="builderHint">Tap a block to start your page. Tap it again on the page to remove it.</p></div>
     </div>
-    <ul class="plain cols">
+    <ul class="plain">
       <li><b>One Laravel application, many shops.</b> Every customer site is served from it, across several parent domains.</li>
       <li><b>Arabic first.</b> Made for the Saudi market, right to left from the start.</li>
       <li><b>Our own hardware.</b> A dedicated Ryzen 7 machine on Proxmox is ready for game servers.</li>
@@ -217,44 +261,57 @@
   </div>
 </section>
 
-<section class="more wrap" id="more" aria-labelledby="moreTitle">
-  <h2 id="moreTitle">Apps and smaller builds</h2>
-  <div class="apps">
-    <article><h3>Boardzz</h3><p>A Windows soundboard that remembers the last minute of audio, so you can clip what you just heard and turn it into a pad. No network code at all.</p><p class="meta">C#, WPF, NAudio. Open source, GPL-3.0</p><a href="https://github.com/Harty-Prac/Boardzz">View the code</a></article>
-    <article><h3>tasteEngine</h3><p>Rate films and it learns your taste, then picks what to watch next from more than 1,800 titles. It has no server, and your ratings stay in your browser.</p><p class="meta">JavaScript, GitHub Actions</p><a href="https://harty-prac.github.io/tasteEngine/">Try it live</a> <a href="https://github.com/Harty-Prac/tasteEngine">View the code</a></article>
-    <article><h3>Season Pass for Real Life</h3><p>A year of daily quests. My PC keeps its games locked until the day's quest is done, and Claude sets the quests and checks the proof.</p><p class="meta">C# Windows service, Laravel, MCP. In development</p></article>
-    <article><h3>UPS Assistant</h3><p>A Windows desktop companion for my battery backup, with its own installer.</p><p class="meta">Python. Version 1.3</p></article>
-    <article><h3>PassForge</h3><p>Design Apple Wallet passes from templates and share them, all from a phone.</p><p class="meta">TypeScript, Fastify, SQLite. In development</p></article>
-    <article><h3>The Warriors, natively on PC</h3><p>A long-running study of recompiling a PlayStation 2 game into a native PC program, without emulation. Graphics are the part still to crack.</p><p class="meta">Ghidra, PS2Recomp. Research</p></article>
-  </div>
-
-  <h3 class="subhead">University work</h3>
-  <div class="apps">
-    <article><h3>AquaWise</h3><p>An irrigation agent that copes with noisy sensors. Across 270 simulated wheat seasons it used 74.6% less water than a fixed timer. It kept soil in the ideal band on 76% of days, short of our 90% goal.</p><p class="meta">CS3081 group project with Faris Almahdi, the project lead, and Farah Shetaiwi. My part: code follow-up and implementation review</p><a href="https://github.com/FarisAiDev/AquaWise">View the code</a></article>
-    <article><h3>Replace and Keep Sorted</h3><p>A paper on turning a too-slow Codeforces answer into an accepted one with prefix sums, from time limit exceeded to 250 ms.</p><p class="meta">With Faris Almahdi and Farah Shetaiwi</p></article>
-    <article><h3>Campus network</h3><p>A full campus in Cisco Packet Tracer, with separate VLANs, a DMZ, a honeypot and split-horizon DNS.</p><p class="meta">Networking coursework</p></article>
+<section class="project flip" id="boardzz" data-nav="projects" aria-labelledby="boardzzTitle">
+  <div class="visual" data-shape="ring" data-kind="ring" aria-hidden="true"></div>
+  <div class="panel">
+    <h2 id="boardzzTitle">Boardzz</h2>
+    <p class="lead">My Windows soundboard. It remembers the last minute of audio, so you can clip what you just heard and turn it into a pad. This one is a small web version. Go on, play it.</p>
+    <div class="pads" id="pads" role="group" aria-label="Sound pads">
+      <button type="button" data-sound="kick"><i>🥁</i>Kick<kbd>1</kbd></button><button type="button" data-sound="snare"><i>🪘</i>Snare<kbd>2</kbd></button><button type="button" data-sound="hat"><i>🎩</i>Hat<kbd>3</kbd></button><button type="button" data-sound="clap"><i>👏</i>Clap<kbd>4</kbd></button><button type="button" data-sound="bass"><i>🔊</i>Bass<kbd>5</kbd></button>
+      <button type="button" data-sound="laser"><i>🔫</i>Laser<kbd>6</kbd></button><button type="button" data-sound="power"><i>⚡</i>Power up<kbd>7</kbd></button><button type="button" data-sound="alarm"><i>🚨</i>Alarm<kbd>8</kbd></button><button type="button" data-sound="drop"><i>💣</i>Drop<kbd>9</kbd></button><button type="button" data-sound="win"><i>👑</i>Win<kbd>0</kbd></button>
+    </div>
+    <p class="credit">The real one: C#, WPF and NAudio, open source under GPL-3.0, with no network code at all. <a href="https://github.com/Harty-Prac/Boardzz">View the code</a></p>
   </div>
 </section>
-</div>
 
-<section id="skills" class="skills">
-  <div class="wrap">
+<div class="deck">
+  <section class="wrap wide" id="more" aria-labelledby="moreTitle">
+    <h2 id="moreTitle">More builds</h2>
+    <div class="apps" data-arrive>
+      <article><h3>tasteEngine</h3><p>Rate films and it learns your taste, then picks what to watch next from more than 1,800 titles. It has no server, and your ratings stay in your browser.</p><p class="meta">JavaScript, GitHub Actions</p><p><a href="https://harty-prac.github.io/tasteEngine/">Try it live</a><a href="https://github.com/Harty-Prac/tasteEngine">View the code</a></p></article>
+      <article><h3>Season Pass for Real Life</h3><p>A year of daily quests. My PC keeps its games locked until the day's quest is done, and Claude sets the quests and checks the proof.</p><p class="meta">C# Windows service, Laravel, MCP. In development</p></article>
+      <article><h3>UPS Assistant</h3><p>A Windows desktop companion for my battery backup, with its own installer.</p><p class="meta">Python. Version 1.3</p></article>
+      <article><h3>PassForge</h3><p>Design Apple Wallet passes from templates and share them, all from a phone.</p><p class="meta">TypeScript, Fastify, SQLite. In development</p></article>
+      <article><h3>The Warriors, natively on PC</h3><p>A long-running study of recompiling a PlayStation 2 game into a native PC program, without emulation. Graphics are the part still to crack.</p><p class="meta">Ghidra, PS2Recomp. Research</p></article>
+      <article><h3>Campus network</h3><p>A full campus in Cisco Packet Tracer, with separate VLANs, a DMZ, a honeypot and split-horizon DNS.</p><p class="meta">Networking coursework</p></article>
+    </div>
+    <div id="university" class="apps two" data-arrive>
+      <article><h3>AquaWise</h3><p>An irrigation agent that copes with noisy sensors. Across 270 simulated wheat seasons it used 74.6% less water than a fixed timer. It kept soil in the ideal band on 76% of days, short of our 90% goal.</p><p class="meta">CS3081 group project with Faris Almahdi, the project lead, and Farah Shetaiwi. My part: code follow-up and implementation review</p><p><a href="https://github.com/FarisAiDev/AquaWise">View the code</a></p></article>
+      <article><h3>Replace and Keep Sorted</h3><p>A paper on turning a too-slow Codeforces answer into an accepted one with prefix sums, from time limit exceeded to 250 ms.</p><p class="meta">With Faris Almahdi and Farah Shetaiwi</p></article>
+    </div>
+  </section>
+
+  <section id="skills" class="wrap" data-nav="skills">
     <h2>What I work with</h2>
-    <dl class="skillList">
-      <div><dt>Languages</dt><dd>PHP, JavaScript, TypeScript, C#, Python, Rust, Lua, Java, SQL</dd></div>
-      <div><dt>Web</dt><dd>Laravel, Vue, HTML, CSS, Bootstrap, GSAP, right-to-left interfaces</dd></div>
-      <div><dt>Data</dt><dd>MariaDB, MySQL, SQLite, PL/SQL, spatial queries, load testing with k6</dd></div>
-      <div><dt>Security</dt><dd>Penetration testing, reverse engineering with Ghidra, secure sessions and authentication, network segmentation</dd></div>
-      <div><dt>Systems</dt><dd>Linux, Proxmox, Docker, nginx, MikroTik, Tailscale, Cloudflare</dd></div>
-      <div><dt>Desktop and games</dt><dd>WPF, Windows services, Unreal Engine internals, UE4SS</dd></div>
-    </dl>
-  </div>
-</section>
+    <div class="terminal" id="terminal">
+      <div class="terminalScreen" id="terminalScreen" tabindex="0" aria-live="polite"></div>
+      <form id="terminalForm"><label for="terminalInput"><span>┌──(harty <svg viewBox="0 0 120 120" aria-hidden="true"><path d="M4 26L14 28V92L4 94ZM22 8L32 10V110L22 112ZM40 8L50 10V110L40 112ZM70 10L80 8V112L70 110ZM88 10L98 8V112L88 110ZM106 28L116 26V94L106 92Z"/></svg> portfolio)-[~]</span><span>└─$</span></label><input id="terminalInput" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="type help" aria-label="Terminal command"></form>
+      <div class="quick" role="group" aria-label="Run a command"><button type="button" data-run="help">help</button><button type="button" data-run="whoami">whoami</button><button type="button" data-run="projects">projects</button><button type="button" data-run="open vroom">open vroom</button><button type="button" data-run="clear">clear</button></div>
+      <dl id="skillList">
+        <div><dt>Languages</dt><dd>PHP, JavaScript, TypeScript, C#, Python, Rust, Lua, Java, SQL</dd></div>
+        <div><dt>Web</dt><dd>Laravel, Vue, HTML, CSS, Bootstrap, GSAP, WebGL, right-to-left interfaces</dd></div>
+        <div><dt>Data</dt><dd>MariaDB, MySQL, SQLite, PL/SQL, spatial queries, load testing with k6</dd></div>
+        <div><dt>Security</dt><dd>Penetration testing, reverse engineering with Ghidra, secure sessions, network segmentation</dd></div>
+        <div><dt>Systems</dt><dd>Linux, Proxmox, Docker, nginx, MikroTik, Tailscale, Cloudflare</dd></div>
+        <div><dt>Desktop and games</dt><dd>WPF, Windows services, Unreal Engine internals, UE4SS</dd></div>
+      </dl>
+    </div>
+  </section>
 
-<section id="certificates" class="certs wrap">
-  <h2>Certificates</h2>
-  <p class="certLead">Ten so far. Each one opens its public verification page.</p>
-  <ul class="certGrid">
+  <section id="certificates" class="wrap wide" data-nav="certificates">
+    <h2>Certificates</h2>
+    <p class="lead">Ten so far. Each one opens its public verification page.</p>
+    <ul class="certGrid">
     <li><a href="https://api.hackerx.codingx.app/certificate/file/image/mIv5sRpf6Dd0qnOnTdI33KQRBgA2/final%20certificate"><img src="images/certificates/ethicalHacking.webp" width="844" height="599" alt="" loading="lazy"><b>Ethical Hacker and Cybersecurity</b><span>Coding X, Nov 2024</span><em>Verify</em></a></li>
     <li><a href="https://www.credly.com/badges/8569a263-4abe-4911-a24f-168e35759558"><img src="images/certificates/pythonEssentials2.webp" width="235" height="234" alt="" loading="lazy"><b>Python Essentials 2</b><span>Cisco Networking Academy, Apr 2025</span><em>Verify</em></a></li>
     <li><a href="https://www.credly.com/badges/6dad26a3-f1c0-4591-9e24-bffb4e28e8a4"><img src="images/certificates/pythonEssentials1.webp" width="235" height="234" alt="" loading="lazy"><b>Python Essentials 1</b><span>Cisco Networking Academy, Feb 2025</span><em>Verify</em></a></li>
@@ -266,16 +323,28 @@
     <li><a href="https://www.coursera.org/account/accomplishments/verify/I2RJP32V3DKB"><img src="images/certificates/digitalTools.webp" width="1000" height="769" alt="" loading="lazy"><b>Digital Tools and Well-Being</b><span>Arizona State University, Apr 2025</span><em>Verify</em></a></li>
     <li><a href="https://www.coursera.org/account/accomplishments/verify/Q3W8CS66EP9X"><img src="images/certificates/productivity.webp" width="1000" height="769" alt="" loading="lazy"><b>Personal Productivity, Time Management and Prioritization</b><span>Starweaver, Mar 2025</span><em>Verify</em></a></li>
   </ul>
-</section>
+  </section>
+</div>
 
-<section id="contact" class="contact">
-  <div class="wrap">
+<section id="contact" class="contact" data-nav="contact">
+  <div class="visual" data-shape="word" aria-hidden="true"></div>
+  <div class="contactText">
     <h2>Got something worth building, or breaking?</h2>
-    <p>Find my code on <a href="https://github.com/Harty-Prac">GitHub</a> and my mods on <a href="https://www.nexusmods.com/profile/HartyPrac">Nexus Mods</a>. I'm on <a href="https://www.linkedin.com/in/abdullah-alqurshi-393547357/">LinkedIn</a> too.</p>
+    <p class="actions"><a class="button" href="https://github.com/Harty-Prac">GitHub</a><a class="button ghost" href="https://www.nexusmods.com/profile/HartyPrac">Nexus Mods</a><a class="button ghost" href="https://www.linkedin.com/in/abdullah-alqurshi-393547357/">LinkedIn</a></p>
   </div>
 </section>
 </main>
-<footer class="footer wrap"><p>© 2026 Abdullah Alqurshi (Harty Prac)</p><a href="#home">Back to top</a></footer>
+<footer class="footer"><p>© 2026 Abdullah Alqurshi (Harty Prac)</p><a href="#home">Back to top</a></footer>
+
+<canvas id="bootScreen" hidden aria-hidden="true"></canvas>
+
+<dialog id="search" class="search" aria-label="Search">
+  <input id="searchInput" type="text" role="combobox" aria-expanded="true" aria-controls="searchList" aria-autocomplete="list" autocomplete="off" spellcheck="false" placeholder="Search projects, skills, links" aria-label="Search projects, skills and links">
+  <ul id="searchList" role="listbox" aria-label="Results"></ul>
+</dialog>
+
+<script src="js/stage.js"></script>
+<script src="js/worlds.js"></script>
 <script src="js/script.js"></script>
 </body>
 </html>
