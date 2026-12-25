@@ -87,37 +87,6 @@ const setGhost = on => {
 };
 ghostSwitch.addEventListener("click", () => setGhost(!stage.ghost));
 
-/* IllusionllI: the logo fills clockwise, shakes, then opens into the desktop */
-const bootScreen = byId("bootScreen");
-const bars = ["4,26 14,28 14,92 4,94", "22,8 32,10 32,110 22,112", "40,8 50,10 50,110 40,112", "70,10 80,8 80,112 70,110", "88,10 98,8 98,112 88,110", "106,28 116,26 116,94 106,92"].map(bar => bar.split(" ").map(point => point.split(",").map(Number)));
-const showDesktop = () => document.querySelector(".osShots").scrollIntoView({ behavior: "instant", block: "start" });
-let booting = 0;
-const endBoot = () => { cancelAnimationFrame(booting); booting = 0; bootScreen.hidden = true; };
-const boot = () => {
-  if (booting) return;
-  if (stage.paused) { showDesktop(); return; }
-  bootScreen.hidden = false;
-  const pen = bootScreen.getContext("2d"), ratio = Math.min(devicePixelRatio || 1, 2), w = innerWidth, h = innerHeight, start = performance.now();
-  bootScreen.width = w * ratio; bootScreen.height = h * ratio;
-  let moved = false;
-  const frame = now => {
-    const t = (now - start) / 1000, fill = Math.min(1, Math.max(0, (t - .3) / 1.9)), shake = t > 2.2 && t < 2.9 ? (t - 2.2) * 9 : 0, open = Math.max(0, (t - 2.9) / .85);
-    const size = Math.min(w, h) * .4 / 120 * (1 + open ** 3 * 34), x = w / 2 + Math.sin(t * 91) * shake, y = h / 2 + Math.cos(t * 77) * shake * .6;
-    pen.setTransform(ratio, 0, 0, ratio, 0, 0); pen.globalAlpha = 1; pen.clearRect(0, 0, w, h);
-    pen.globalAlpha = Math.min(1, t * 5) * (1 - Math.max(0, open - .45) / .55); pen.fillStyle = "#050109"; pen.fillRect(0, 0, w, h);
-    const halo = pen.createRadialGradient(w / 2, h / 2, 0, w / 2, h / 2, Math.min(w, h) * (.35 + fill * .4)); halo.addColorStop(0, `rgb(142 45 226/${.15 + fill * .4})`); halo.addColorStop(1, "rgb(142 45 226/0)"); pen.fillStyle = halo; pen.fillRect(0, 0, w, h);
-    const trace = () => { pen.beginPath(); bars.forEach(bar => { bar.forEach(([px, py], i) => pen[i ? "lineTo" : "moveTo"](x + (px - 60) * size, y + (py - 60) * size)); pen.closePath(); }); };
-    trace(); pen.strokeStyle = "#b46cff"; pen.lineWidth = 1.5; pen.stroke();
-    pen.save(); pen.beginPath(); pen.moveTo(x, y); pen.arc(x, y, 130 * size, -Math.PI / 2, -Math.PI / 2 + Math.PI * 2 * fill); pen.closePath(); pen.clip();
-    trace(); pen.fillStyle = "#e6ccff"; pen.shadowColor = "#8e2de2"; pen.shadowBlur = open ? 0 : 40 * ratio; pen.fill(); pen.restore();
-    if (open > .35 && !moved) { moved = true; showDesktop(); }
-    if (open < 1) booting = requestAnimationFrame(frame); else endBoot();
-  };
-  booting = requestAnimationFrame(frame);
-};
-byId("bootButton").addEventListener("click", boot);
-bootScreen.addEventListener("click", () => { endBoot(); showDesktop(); });
-
 /* ExactiMenTech: a tiny page builder */
 const builderPage = byId("builderPage"), builderHint = byId("builderHint");
 all("[data-block]").forEach(button => button.addEventListener("click", () => {
@@ -172,7 +141,6 @@ new IntersectionObserver(entries => { padsVisible = entries[0].isIntersecting; }
 /* Things to find, shared by search and the terminal */
 const places = [
   ["ExactiMenTech", "The company I built and co-own", "#exactimentech", "entrepreneur business startup exact hosting laravel website builder"],
-  ["IllusionllI", "My own operating system", "#illusionlli", "os linux rust illusion"],
   ["PAYDAY 3 mods", "Unmask Mod, Ghost Mod, Parkour Unleashed", "#mods", "nexus game modding payday3"],
   ["Boardzz", "Playable soundboard", "#boardzz", "sound audio app"],
   ["tasteEngine", "Film recommender, live", "#tasteEngine", "movie film taste app"],
@@ -211,7 +179,7 @@ const renderSearch = () => {
     row.addEventListener("click", () => { chosen = i; go(); });
     return row;
   }));
-  if (!found.length) { const row = document.createElement("li"); row.textContent = "Nothing by that name. Try “OS” or “car”."; searchList.append(row); }
+  if (!found.length) { const row = document.createElement("li"); row.textContent = "Nothing by that name. Try “mods” or “car”."; searchList.append(row); }
   searchInput.setAttribute("aria-activedescendant", found.length ? "found" + chosen : "");
 };
 const openSearch = () => { setMenu(false); searchInput.value = ""; chosen = 0; renderSearch(); search.showModal(); searchInput.focus(); };
@@ -227,7 +195,7 @@ search.addEventListener("keydown", event => {
 addEventListener("keydown", event => {
   if ((event.ctrlKey || event.metaKey) && event.key.toLowerCase() === "k") { event.preventDefault(); search.open ? search.close() : openSearch(); return; }
   if (event.ctrlKey || event.metaKey || event.altKey || search.open || /INPUT|TEXTAREA/.test(document.activeElement.tagName)) return;
-  if (event.key === "Escape") { setMenu(false); if (booting) endBoot(); }
+  if (event.key === "Escape") setMenu(false);
   if (padsVisible && /^[0-9]$/.test(event.key)) hit(pads[(Number(event.key) + 9) % 10]);
 });
 
@@ -238,10 +206,10 @@ const skillRows = all("#skillList div").map(row => [row.querySelector("dt").text
 const narrow = matchMedia("(max-width: 860px)");
 const pad = (text, size) => narrow.matches ? text + ": " : text + " ".repeat(Math.max(1, size - text.length));
 const commands = {
-  help: () => ["whoami      who I am", "skills      what I work with", "projects    everything I have built", "open <name> jump to a project, e.g. open vroom", "certs       my certificates", "contact     where to find me", "ghost       switch Ghost Mod on or off", "boot        start IllusionllI", "clear       empty the screen"],
+  help: () => ["whoami      who I am", "skills      what I work with", "projects    everything I have built", "open <name> jump to a project, e.g. open vroom", "certs       my certificates", "contact     where to find me", "ghost       switch Ghost Mod on or off", "clear       empty the screen"],
   whoami: () => ["Abdullah Alqurshi, online as Harty Prac", "Entrepreneur, pen tester and freelance developer", "Built ExactiMenTech from the ground up, co-owner", "Computer Science student at Effat University, Jeddah"],
   skills: () => skillRows.map(([name, list]) => pad(name, 19) + list),
-  projects: () => places.slice(0, 12).map(([name, about]) => pad(name, 27) + about),
+  projects: () => places.slice(0, 11).map(([name, about]) => pad(name, 27) + about),
   certs: () => all(".certGrid b").map(item => "✓ " + item.textContent),
   contact: () => ["github.com/Harty-Prac", "nexusmods.com/profile/HartyPrac", "linkedin.com/in/abdullah-alqurshi-393547357"],
   open: name => {
@@ -250,7 +218,6 @@ const commands = {
     setTimeout(() => travel(place[2]), 350); return ["Opening " + place[0]];
   },
   ghost: () => { setGhost(!stage.ghost); return [stage.ghost ? "Ghost Mod on. Go and look at the eye: open mods" : "Ghost Mod off. You are visible again."]; },
-  boot: () => { setTimeout(boot, 250); return ["Starting IllusionllI"]; },
   sudo: () => ["harty is not in the sudoers file. This incident will be reported. To me."],
   ls: () => commands.projects(), exit: () => ["There is no exit. Only clear."]
 };

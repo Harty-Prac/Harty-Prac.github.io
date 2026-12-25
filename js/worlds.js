@@ -3,7 +3,6 @@
 (() => {
   const TAU = Math.PI * 2, BRAND = "#8e2de2", LIGHT = "#c58bff", DEEP = "#4a0a7a";
   const ease = t => t < .5 ? 2 * t * t : 1 - (2 - 2 * t) ** 2 / 2;
-  const BARS = ["4,26 14,28 14,92 4,94", "22,8 32,10 32,110 22,112", "40,8 50,10 50,110 40,112", "70,10 80,8 80,112 70,110", "88,10 98,8 98,112 88,110", "106,28 116,26 116,94 106,92"].map(p => p.split(" ").map(q => q.split(",").map(Number)));
 
   const scenes = {
     drive(pen, w, h, t) {
@@ -29,13 +28,6 @@
       pen.strokeStyle = LIGHT; pen.lineWidth = size * .7;
       [[0, 0], [n - 3.5, 0], [0, n - 3.5]].forEach(([x, y]) => { pen.strokeRect(x0 + (x + .35) * size, y0 + (y + .35) * size, size * 2.8, size * 2.8); pen.fillStyle = LIGHT; pen.fillRect(x0 + (x + 1.25) * size, y0 + (y + 1.25) * size, size, size); });
       pen.lineWidth = 2; pen.strokeStyle = BRAND; pen.beginPath(); pen.arc(w / 2, h * .42, n * size * .82, -Math.PI / 2, -Math.PI / 2 + TAU * (1 - part)); pen.stroke();
-    },
-    boot(pen, w, h, t) {
-      const s = Math.min(w * .7, h * .5) / 120, fill = Math.min(1, t % 5 / 2.6), cx = w / 2, cy = h * .42;
-      const trace = () => { pen.beginPath(); BARS.forEach(bar => { bar.forEach(([x, y], i) => pen[i ? "lineTo" : "moveTo"](cx + (x - 60) * s, cy + (y - 60) * s)); pen.closePath(); }); };
-      trace(); pen.strokeStyle = BRAND; pen.lineWidth = 1.4; pen.stroke();
-      pen.save(); pen.beginPath(); pen.moveTo(cx, cy); pen.arc(cx, cy, 120 * s, -Math.PI / 2, -Math.PI / 2 + TAU * fill); pen.closePath(); pen.clip();
-      trace(); pen.fillStyle = LIGHT; pen.shadowColor = BRAND; pen.shadowBlur = 24; pen.fill(); pen.restore();
     },
     stealth(pen, w, h, t) {
       const guards = [[.28, .22, 0], [.74, .4, 2.1], [.3, .62, 4.2]];

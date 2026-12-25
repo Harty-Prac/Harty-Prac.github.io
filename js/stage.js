@@ -14,7 +14,7 @@ const stage = (() => {
 
   const COUNT = smallScreen ? 13000 : 24000;
   const STRIDE = 12;                     // int16 x, y, z, brightness, then int8 normal x, y, z, spare
-  const KIND = { plain: 0, arena: 1, car: 2, bars: 3, ring: 4, eye: 5, phone: 6 };
+  const KIND = { plain: 0, arena: 1, car: 2, ring: 4, eye: 5, phone: 6 };
   state.count = COUNT;
 
   const vertexSource = `#version 300 es
@@ -26,7 +26,7 @@ const stage = (() => {
   uniform vec4 fromBox, toBox;        // centre x, centre y, scale (px), units
   uniform vec2 kinds, view, pointer;
   uniform vec3 shock;                 // x, y (px), seconds since the hit
-  uniform float time, blend, pulse, sweep, blink, burn, dpr, burstSize;
+  uniform float time, blend, pulse, blink, burn, dpr, burstSize;
   out float glow; out float angle; out float heat;
 
   vec4 shape(vec4 a, vec3 n, float kind, mat3 spin, float units) {
@@ -41,12 +41,6 @@ const stage = (() => {
       float r = length(p.xy), t = time * .22 / max(r, .35);
       p.xy = mat2(cos(t), -sin(t), sin(t), cos(t)) * p.xy;
       return vec4(spin * p, b);
-    }
-    if (kind == 3.) {
-      float turn = fract(atan(p.x, p.y) / 6.2831853 + 1.);
-      float lit = step(turn, sweep);
-      b *= mix(.2, 1.15, lit) + smoothstep(.05, .0, abs(turn - sweep)) * 1.4 * step(sweep, .995);
-      p.x += sin(time * 90.) * .006 * step(.995, sweep) * step(sweep, 1.06);
     }
     if (kind == 4.) {
       float a1 = atan(p.z, p.x);
@@ -111,7 +105,7 @@ const stage = (() => {
   gl.attachShader(program, compile(gl.VERTEX_SHADER, vertexSource));
   gl.attachShader(program, compile(gl.FRAGMENT_SHADER, fragmentSource));
   gl.linkProgram(program); gl.useProgram(program);
-  const uniform = Object.fromEntries(["fromSpin", "toSpin", "fromBox", "toBox", "kinds", "view", "pointer", "time", "blend", "pulse", "sweep", "blink", "burn", "shock", "dpr", "burstSize"].map(name => [name, gl.getUniformLocation(program, name)]));
+  const uniform = Object.fromEntries(["fromSpin", "toSpin", "fromBox", "toBox", "kinds", "view", "pointer", "time", "blend", "pulse", "blink", "burn", "shock", "dpr", "burstSize"].map(name => [name, gl.getUniformLocation(program, name)]));
 
   /* Shapes */
   const random = Math.random, TAU = Math.PI * 2;
@@ -174,12 +168,6 @@ const stage = (() => {
         return [(cx + random() - 14.5) * s, -(cy + random() - 14.5) * s + .08, .07 + random() * .035, .55 + random() * .45, 1];
       });
     },
-    bars: () => extrude(pen => {
-      pen.scale(3, 3); pen.fillStyle = "#fff";
-      ["4,26 14,28 14,92 4,94", "22,8 32,10 32,110 22,112", "40,8 50,10 50,110 40,112", "70,10 80,8 80,112 70,110", "88,10 98,8 98,112 88,110", "106,28 116,26 116,94 106,92"].forEach(points => {
-        pen.beginPath(); points.split(" ").forEach(point => pen.lineTo(...point.split(","))); pen.fill();
-      });
-    }, 360, 360, .1),
     eye: () => pack(t => {
       if (t < .34) {                                      // lids
         const u = random() * 2 - 1, side = random() < .5 ? 1 : -1, open = (1 - u * u) * .56;
@@ -311,7 +299,6 @@ const stage = (() => {
     if (key !== bound) { attach(0, fromBuffer); attach(2, toBuffer); bound = key; }
 
     burn += (state.burn - burn) * (state.paused ? 1 : Math.min(1, step * 5));
-    const fill = clock % 6.4;
     gl.clear(gl.COLOR_BUFFER_BIT);
     gl.uniformMatrix3fv(uniform.fromSpin, false, pose(from, clock)); gl.uniformMatrix3fv(uniform.toSpin, false, pose(to, clock));
     gl.uniform4fv(uniform.fromBox, place(from)); gl.uniform4fv(uniform.toBox, place(to));
@@ -319,7 +306,6 @@ const stage = (() => {
     gl.uniform2f(uniform.pointer, state.ghost ? -99999 : pointer.x * dpr, pointer.y * dpr);
     gl.uniform3f(uniform.shock, hit.x * dpr, hit.y * dpr, clock - hit.at); gl.uniform1f(uniform.burn, burn);
     gl.uniform1f(uniform.time, clock); gl.uniform1f(uniform.blend, blend); gl.uniform1f(uniform.pulse, state.pulse);
-    gl.uniform1f(uniform.sweep, state.paused ? 2 : Math.min(fill / 2.6, 1 + Math.max(0, fill - 2.6) * .2));
     gl.uniform1f(uniform.blink, state.paused ? 0 : Math.max(0, 1 - Math.abs((clock % 4.6) - 4.3) / .16));
     gl.uniform1f(uniform.burstSize, index ? .9 : .35);
     gl.drawArrays(gl.POINTS, 0, drawn);

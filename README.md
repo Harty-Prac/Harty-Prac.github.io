@@ -2,7 +2,7 @@
 
 **Live site:** https://harty-prac.github.io
 
-Everything on the page is made from the same 24,000 shards of light. As you scroll, they rebuild themselves into each project: my company, an operating system, an eye, a sound wave, a car, a student pass.
+Everything on the page is made from the same 24,000 shards of light. As you scroll, they rebuild themselves into each project: my company, an eye, a sound wave, a car, a student pass.
 
 Plain HTML, CSS and JavaScript. No framework, no build step, no CDN. The 3D engine is written from scratch in WebGL2.
 
@@ -12,7 +12,6 @@ Plain HTML, CSS and JavaScript. No framework, no build step, no CDN. The 3D engi
 - Drag the car, click any shape
 - Scan the StudentPass twice
 - Switch on **Ghost Mod** and watch the eye lose you
-- Boot IllusionllI
 - Play Boardzz with the number keys
 - Draw walls and race four search algorithms
 - Pull the plug on UPS Assistant
@@ -26,7 +25,7 @@ index.html        page content
 css/style.css     styles, brand colours at the top
 js/stage.js       the WebGL2 particle engine and every shape
 js/worlds.js      the live scenes on the world tiles
-js/script.js      interactions: showroom, pass, boot, builder, soundboard, search, terminal
+js/script.js      interactions: showroom, pass, builder, soundboard, search, terminal
 js/ai.js          search race (BFS, DFS, greedy, A*) and the Mercy AI rules
 js/tastes.js      small demos of tasteEngine, UPS Assistant, Season Pass, PassForge and the recompiler
 data/car.bin      point cloud of the Vroom car (24,000 points, 12 bytes each)

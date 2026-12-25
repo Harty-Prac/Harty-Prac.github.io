@@ -1,4 +1,4 @@
-/* ExactiMenTech purple, worn like the IllusionllI desktop: dark, glowing, alive. */
+/* ExactiMenTech purple: dark, glowing, alive. */
 @font-face{font-family:"Chakra Petch";src:url(../fonts/chakraPetch700.woff2) format("woff2");font-weight:700;font-display:swap}
 @font-face{font-family:"Chakra Petch";src:url(../fonts/chakraPetch600.woff2) format("woff2");font-weight:600;font-display:swap}
 @font-face{font-family:"Plex Sans";src:url(../fonts/plexSans.woff2) format("woff2-variations");font-weight:100 700;font-display:swap}
@@ -154,13 +154,6 @@ thead th{color:var(--soft);font-weight:400;font-size:.9375rem}tbody th{font:700 
 .scanner strong{display:block;font:700 1.25rem var(--display)}.scanner span{color:var(--soft);font-size:.9375rem}.scanner span b{display:inline-block;min-width:1.3em;text-align:center;color:#fff;font-variant-numeric:tabular-nums}
 .scanner.valid strong{color:#5dffb4;text-shadow:0 0 18px rgb(61 255 168/.6)}.scanner.invalid strong{color:#ff8aa0;text-shadow:0 0 18px rgb(255 60 100/.6)}
 
-/* IllusionllI */
-#bootScreen{position:fixed;inset:0;width:100%;height:100%;max-width:none;z-index:50;cursor:pointer}#bootScreen[hidden]{display:none}
-.osShots{perspective:1800px;display:grid;gap:4rem}
-.osShots figure:last-child{width:min(100%,1080px);justify-self:end}
-.osShots img{width:100%;border:1px solid rgb(180 108 255/.5);box-shadow:0 30px 120px rgb(106 13 173/.75)}
-.osShots figcaption{font-weight:400;color:var(--soft);margin:.9rem 0 0;font-size:.9375rem}
-
 /* Mods */
 .modList{list-style:none;margin-top:2rem}
 .modList a{display:grid;grid-template-columns:1fr auto;gap:.2rem 1.5rem;color:#fff;text-decoration:none;padding:1.1rem 0;border-top:1px solid var(--line);transition:padding .3s,background .3s}
@@ -312,8 +305,7 @@ thead th{color:var(--soft);font-weight:400;font-size:.9375rem}tbody th{font:700 
 
 /* Arrivals */
 .js [data-arrive]{opacity:0;transform:translateY(46px);transition:opacity .8s,transform .9s cubic-bezier(.2,.8,.2,1)}
-.js .osShots [data-arrive]{transform:rotateX(38deg) translateY(90px) scale(.94);transform-origin:50% 100%;transition-duration:1.2s}
-.js [data-arrive].in,.js .osShots [data-arrive].in{opacity:1;transform:none}
+.js [data-arrive].in{opacity:1;transform:none}
 .js .stress .meter i::before{transform:scaleX(0);transition:transform 1.4s .35s cubic-bezier(.2,.8,.2,1)}.js .stress.in .meter i::before{transform:scaleX(var(--v))}
 
 @media(max-width:1180px){.meters{display:none}.certGrid{grid-template-columns:repeat(4,1fr)}}
@@ -336,7 +328,6 @@ thead th{color:var(--soft);font-weight:400;font-size:.9375rem}tbody th{font:700 
   .shot{overflow-x:auto}.shot img{width:auto;max-width:none;height:380px}
   .terminal{padding:1rem;font-size:.8438rem}.terminalScreen p{padding-left:2ch;text-indent:-2ch}#skillList div{grid-template-columns:1fr;gap:0}
   .builder{grid-template-columns:1fr}.blocks{grid-template-columns:1fr 1fr}
-  .osShots figure{overflow-x:auto}.osShots img{width:auto;max-width:none;height:270px;box-shadow:none}
   .contact .visual{min-height:40svh}
 }
 .paused *,.paused *::before,.paused *::after{animation:none!important;transition-duration:0s!important}
